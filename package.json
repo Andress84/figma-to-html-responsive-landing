@@ -1,8 +1,8 @@
 {
-	"name": "laimand-frontend-kit",
+	"name": "figma-to-html-responsive-landing",
 	"version": "0.1.0",
 	"private": true,
-	"description": "Reusable frontend starter kit for clean HTML, CSS, and JavaScript landing pages.",
+	"description": "Responsive Figma to HTML/CSS/JavaScript landing page demo built with semantic HTML, modular CSS, vanilla JavaScript, Vite, Biome, Stylelint, and GitHub Actions.",
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
@@ -18,15 +18,17 @@
 		"check": "pnpm format:check && pnpm lint && pnpm build"
 	},
 	"keywords": [
-		"frontend",
+		"figma-to-html",
 		"html",
 		"css",
 		"javascript",
+		"responsive-landing-page",
+		"frontend",
 		"vite",
-		"landing-page",
-		"figma-to-html",
-		"responsive-design",
-		"starter-kit"
+		"vanilla-js",
+		"semantic-html",
+		"modular-css",
+		"upwork-demo"
 	],
 	"author": "Andrii Laimand",
 	"license": "UNLICENSED",
