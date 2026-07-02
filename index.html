@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaimAnd Frontend Kit — clean HTML, CSS and JavaScript starter for responsive landing pages." />
+
+    <title>LaimAnd Frontend Kit</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-logo" href="/" aria-label="LaimAnd Frontend Kit home">
+          LaimAnd<span>Frontend</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+            <span class="visually-hidden">Open menu</span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <ul class="site-nav__list" id="site-menu">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#workflow">Workflow</a></li>
+            <li><a href="#handoff">Handoff</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section">
+        <div class="container hero__inner">
+          <p class="eyebrow">HTML / CSS / JavaScript Starter Kit</p>
+
+          <h1>Clean frontend foundation for responsive landing pages.</h1>
+
+          <p class="hero__text">
+            A lightweight starter kit for converting Figma designs into clean, semantic,
+            responsive, and CMS-ready HTML, CSS, and JavaScript front-end code.
+          </p>
+
+          <div class="hero__actions">
+            <a class="button button--primary" href="#features">Explore features</a>
+            <a class="button button--secondary" href="#workflow">View workflow</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <p class="eyebrow">Features</p>
+          <h2>Built for professional Figma to HTML delivery.</h2>
+
+          <div class="cards-grid">
+            <article class="card reveal">
+              <h3>Semantic HTML</h3>
+              <p>Clean, readable markup prepared for SEO, accessibility, and future CMS integration.</p>
+            </article>
+
+            <article class="card reveal">
+              <h3>Responsive CSS</h3>
+              <p>Mobile-first layout structure with CSS variables and reusable components.</p>
+            </article>
+
+            <article class="card reveal">
+              <h3>Lightweight JavaScript</h3>
+              <p>Small vanilla JS interactions without Bootstrap, page builders, or heavy frameworks.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--muted" id="workflow">
+        <div class="container">
+          <p class="eyebrow">Workflow</p>
+          <h2>From Figma design to production-ready frontend.</h2>
+
+          <ol class="steps-list">
+            <li>Analyze Figma layout, sections, assets, and responsive states.</li>
+            <li>Build semantic HTML structure.</li>
+            <li>Create responsive CSS architecture.</li>
+            <li>Add lightweight JavaScript interactions.</li>
+            <li>Test desktop, tablet, and mobile layouts.</li>
+            <li>Prepare clean handoff for CMS or backend integration.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="handoff">
+        <div class="container">
+          <p class="eyebrow">Handoff</p>
+          <h2>CMS-ready output.</h2>
+
+          <p class="section-text">
+            The final static front-end can be integrated into WordPress, Laravel, PHP templates,
+            custom CMS, or other back-end systems.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2026 LaimAnd Frontend Kit. Built with HTML, CSS, JavaScript and Vite.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

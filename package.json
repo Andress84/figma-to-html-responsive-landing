@@ -1,0 +1,44 @@
+{
+	"name": "laimand-frontend-kit",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Reusable frontend starter kit for clean HTML, CSS, and JavaScript landing pages.",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"dev:host": "vite --host 0.0.0.0",
+		"build": "vite build",
+		"preview": "vite preview",
+		"format": "biome format --write README.md package.json index.html src",
+		"format:check": "biome format README.md package.json index.html src",
+		"lint:js": "biome lint package.json index.html src/scripts",
+		"lint:css": "stylelint \"src/**/*.css\"",
+		"lint:css:fix": "stylelint \"src/**/*.css\" --fix",
+		"lint": "pnpm lint:js && pnpm lint:css",
+		"check": "pnpm format:check && pnpm lint && pnpm build"
+	},
+	"keywords": [
+		"frontend",
+		"html",
+		"css",
+		"javascript",
+		"vite",
+		"landing-page",
+		"figma-to-html",
+		"responsive-design",
+		"starter-kit"
+	],
+	"author": "Andrii Laimand",
+	"license": "UNLICENSED",
+	"packageManager": "pnpm@11.9.0",
+	"engines": {
+		"node": ">=20.0.0",
+		"pnpm": ">=10.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.5.2",
+		"stylelint": "17.14.0",
+		"stylelint-config-standard": "40.0.0",
+		"vite": "^8.1.2"
+	}
+}

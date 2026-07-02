@@ -1,0 +1,12 @@
+.container {
+	width: min(100% - (var(--container-padding) * 2), var(--container-width));
+	margin-inline: auto;
+}
+
+.section {
+	padding-block: 96px;
+}
+
+.section--muted {
+	background: var(--color-bg-muted);
+}
