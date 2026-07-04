@@ -3,10 +3,10 @@
 	margin-inline: auto;
 }
 
-.section {
-	padding-block: 96px;
+.site-main {
+	min-height: 100vh;
 }
 
-.section--muted {
-	background: var(--color-bg-muted);
+.section {
+	padding-block: clamp(72px, 9vw, 144px);
 }

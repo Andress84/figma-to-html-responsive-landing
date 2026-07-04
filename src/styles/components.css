@@ -1,90 +1,166 @@
 .site-header {
-	position: sticky;
-	top: 0;
-	z-index: 20;
-	border-bottom: 1px solid var(--color-border);
-	background: rgb(8 10 15 / 80%);
-	backdrop-filter: blur(16px);
+	position: fixed;
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: 30;
+	pointer-events: none;
 }
 
 .site-header__inner {
+	position: relative;
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	min-height: 76px;
+	justify-content: flex-end;
+	min-height: 118px;
+	padding-block-start: var(--header-offset-top);
+	padding-inline: clamp(24px, 5vw, 88px);
 }
 
-.site-logo {
-	font-weight: 800;
-	letter-spacing: -0.04em;
+.site-header__brand {
+	position: absolute;
+	inset-block-start: var(--header-offset-top);
+	inset-inline-start: clamp(24px, 7vw, 96px);
+	display: none;
+	align-items: center;
+	gap: 12px;
+	pointer-events: auto;
 }
 
-.site-logo span {
-	color: var(--color-accent);
+.site-header__brand-text {
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.site-header__brand-mark {
+	inline-size: 28px;
+	block-size: 28px;
+	background: var(--color-red);
+}
+
+.site-header__actions {
+	display: flex;
+	align-items: center;
+	gap: clamp(42px, 4.4vw, 72px);
+	pointer-events: auto;
+}
+
+.site-header__search {
+	position: relative;
+	inline-size: 42px;
+	block-size: 42px;
+}
+
+.site-header__search-icon {
+	position: absolute;
+	inset-block-start: 7px;
+	inset-inline-start: 5px;
+	inline-size: 25px;
+	block-size: 25px;
+	border: 2px solid var(--color-white);
+	border-radius: 999px;
+}
+
+.site-header__search-icon::after {
+	content: "";
+	position: absolute;
+	inline-size: 17px;
+	block-size: 2px;
+	inset-inline-end: -12px;
+	inset-block-end: -6px;
+	border-radius: 999px;
+	background: var(--color-white);
+	transform: rotate(45deg);
+	transform-origin: center;
+}
+
+.site-header__menu-toggle {
+	display: grid;
+	gap: 13px;
+	inline-size: 76px;
+	padding-block: 6px;
+}
+
+.site-header__menu-line {
+	display: block;
+	inline-size: 60px;
+	block-size: 3px;
+	background: var(--color-white);
+}
+
+.site-nav[hidden] {
+	display: none;
+}
+
+.site-nav {
+	position: fixed;
+	inset-block-start: 118px;
+	inset-inline-end: clamp(24px, 5vw, 88px);
+	min-inline-size: min(320px, calc(100vw - 48px));
+	padding: 28px;
+	border: 1px solid var(--color-border-soft);
+	background: rgb(2 4 3 / 88%);
+	backdrop-filter: blur(18px);
+	pointer-events: auto;
 }
 
 .site-nav__list {
-	display: flex;
-	gap: 28px;
+	display: grid;
+	gap: 18px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.site-nav__list a {
-	color: var(--color-text-muted);
+.site-nav__link {
+	color: var(--color-white);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
 }
 
-.site-nav__toggle {
-	display: none;
+.site-nav__link:hover {
+	color: var(--color-red);
 }
 
-.button {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 48px;
-	padding: 0 22px;
-	border-radius: 999px;
-	font-weight: 700;
-}
-
-.button--primary {
-	color: #fff;
-	background: var(--color-accent);
-}
-
-.button--secondary {
-	border: 1px solid var(--color-border);
-}
-
-.card {
-	padding: 28px;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-lg);
-	background: var(--color-surface);
-}
-
-.card p {
-	color: var(--color-text-muted);
-}
-
-@media (width <= 768px) {
-	.site-nav__toggle {
-		display: inline-flex;
+@media (width < 768px) {
+	.site-header__inner {
+		min-height: 92px;
+		padding-block-start: 28px;
 	}
 
-	.site-nav__list {
-		display: none;
+	.site-header__actions {
+		gap: 28px;
 	}
 
-	.site-nav__list.is-open {
-		display: flex;
-		position: fixed;
-		inset: 76px 16px auto;
-		flex-direction: column;
-		padding: 20px;
-		border: 1px solid var(--color-border);
-		background: var(--color-surface);
+	.site-header__search {
+		inline-size: 32px;
+		block-size: 32px;
+	}
+
+	.site-header__search-icon {
+		inline-size: 20px;
+		block-size: 20px;
+		border-width: 3px;
+	}
+
+	.site-header__search-icon::after {
+		inline-size: 13px;
+		block-size: 3px;
+		inset-inline-end: -10px;
+		inset-block-end: -6px;
+	}
+
+	.site-header__menu-toggle {
+		gap: 9px;
+		inline-size: 52px;
+	}
+
+	.site-header__menu-line {
+		inline-size: 52px;
+		block-size: 3px;
 	}
 }

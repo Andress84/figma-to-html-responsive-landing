@@ -5,15 +5,24 @@
 }
 
 html {
+	min-width: 320px;
 	scroll-behavior: smooth;
 }
 
 body {
+	min-width: 320px;
 	margin: 0;
-	font-family: var(--font-main);
 	color: var(--color-text);
-	background: var(--color-bg);
-	line-height: 1.6;
+	background: var(--color-page);
+	font-family: var(--font-main);
+	line-height: 1.5;
+	text-rendering: geometricprecision;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body.is-nav-open {
+	overflow: hidden;
 }
 
 a {
@@ -22,10 +31,33 @@ a {
 }
 
 button {
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background: transparent;
 	font: inherit;
+	cursor: pointer;
+}
+
+img,
+svg,
+picture {
+	display: block;
+	max-width: 100%;
 }
 
 :focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 4px;
+	outline: 2px solid var(--color-red);
+	outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
 }

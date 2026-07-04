@@ -12,107 +12,119 @@
   </head>
 
   <body>
-    <header class="site-header">
-      <div class="container site-header__inner">
-        <a class="site-logo" href="/" aria-label="LaimAnd Frontend Kit home">
-          LaimAnd<span>Frontend</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__brand" href="/" aria-label="Agency Envy/Us home">
+        <span class="site-header__brand-mark" aria-hidden="true"></span>
+        <span class="site-header__brand-text">Envy/Us</span>
+      </a>
+
+      <div class="site-header__actions">
+        <button class="site-header__search" type="button" aria-label="Open search">
+          <span class="site-header__search-icon" aria-hidden="true"></span>
+        </button>
+
+        <button
+          class="site-header__menu-toggle"
+          type="button"
+          aria-label="Open primary navigation"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <span class="site-header__menu-line" aria-hidden="true"></span>
+          <span class="site-header__menu-line" aria-hidden="true"></span>
+          <span class="site-header__menu-line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation" hidden>
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#hero">Home</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#about">About</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#services">Services</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#portfolio">Portfolio</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <section class="offer-hero" id="hero" aria-labelledby="hero-title">
+      <picture class="offer-hero__media" aria-hidden="true">
+        <source srcset="/images/offer-hero-meeting.avif" type="image/avif" />
+        <source srcset="/images/offer-hero-meeting.webp" type="image/webp" />
+        <img
+          class="offer-hero__image"
+          src="/images/offer-hero-meeting.jpg"
+          width="1920"
+          height="1080"
+          alt=""
+          fetchpriority="high"
+        />
+      </picture>
+
+      <div class="offer-hero__overlay" aria-hidden="true"></div>
+
+      <a class="offer-hero__logo" href="/" aria-label="Agency Envy/Us home">
+        <img
+          class="offer-hero__logo-image"
+          src="/icons/main-logo.svg"
+          width="144"
+          height="134"
+          alt=""
+          aria-hidden="true"
+        />
+      </a>
+
+      <aside class="offer-hero__social" aria-label="Agency Envy/Us social media">
+        <a
+          class="offer-hero__social-link"
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Follow Agency Envy/Us on Instagram"
+        >
+          <span class="offer-hero__social-icon" aria-hidden="true"></span>
         </a>
 
-        <nav class="site-nav" aria-label="Main navigation">
-          <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-            <span class="visually-hidden">Open menu</span>
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+        <span class="offer-hero__social-line" aria-hidden="true"></span>
 
-          <ul class="site-nav__list" id="site-menu">
-            <li><a href="#features">Features</a></li>
-            <li><a href="#workflow">Workflow</a></li>
-            <li><a href="#handoff">Handoff</a></li>
-          </ul>
-        </nav>
+        <span class="offer-hero__social-text">Follow us on social media</span>
+      </aside>
+
+      <div class="offer-hero__content">
+        <p class="offer-hero__eyebrow">Agency</p>
+
+        <h1 class="offer-hero__title" id="hero-title">
+          <span>Envy/Us</span>
+        </h1>
+
+        <p class="offer-hero__text">
+          We help brands stay visible, relevant and connected with their audience in a
+          fast-changing market
+        </p>
+
+        <a class="offer-hero__cta" href="#contact">
+          <span>Start a project</span>
+          <span class="offer-hero__cta-arrow" aria-hidden="true"></span>
+        </a>
       </div>
-    </header>
+    </section>
+  </main>
 
-    <main>
-      <section class="hero section">
-        <div class="container hero__inner">
-          <p class="eyebrow">HTML / CSS / JavaScript Starter Kit</p>
-
-          <h1>Clean frontend foundation for responsive landing pages.</h1>
-
-          <p class="hero__text">
-            A lightweight starter kit for converting Figma designs into clean, semantic,
-            responsive, and CMS-ready HTML, CSS, and JavaScript front-end code.
-          </p>
-
-          <div class="hero__actions">
-            <a class="button button--primary" href="#features">Explore features</a>
-            <a class="button button--secondary" href="#workflow">View workflow</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="container">
-          <p class="eyebrow">Features</p>
-          <h2>Built for professional Figma to HTML delivery.</h2>
-
-          <div class="cards-grid">
-            <article class="card reveal">
-              <h3>Semantic HTML</h3>
-              <p>Clean, readable markup prepared for SEO, accessibility, and future CMS integration.</p>
-            </article>
-
-            <article class="card reveal">
-              <h3>Responsive CSS</h3>
-              <p>Mobile-first layout structure with CSS variables and reusable components.</p>
-            </article>
-
-            <article class="card reveal">
-              <h3>Lightweight JavaScript</h3>
-              <p>Small vanilla JS interactions without Bootstrap, page builders, or heavy frameworks.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--muted" id="workflow">
-        <div class="container">
-          <p class="eyebrow">Workflow</p>
-          <h2>From Figma design to production-ready frontend.</h2>
-
-          <ol class="steps-list">
-            <li>Analyze Figma layout, sections, assets, and responsive states.</li>
-            <li>Build semantic HTML structure.</li>
-            <li>Create responsive CSS architecture.</li>
-            <li>Add lightweight JavaScript interactions.</li>
-            <li>Test desktop, tablet, and mobile layouts.</li>
-            <li>Prepare clean handoff for CMS or backend integration.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="handoff">
-        <div class="container">
-          <p class="eyebrow">Handoff</p>
-          <h2>CMS-ready output.</h2>
-
-          <p class="section-text">
-            The final static front-end can be integrated into WordPress, Laravel, PHP templates,
-            custom CMS, or other back-end systems.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 LaimAnd Frontend Kit. Built with HTML, CSS, JavaScript and Vite.</p>
-      </div>
-    </footer>
-
-    <script type="module" src="/src/scripts/main.js"></script>
+  <script type="module" src="/src/scripts/main.js"></script>
   </body>
 </html>
