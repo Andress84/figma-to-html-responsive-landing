@@ -10,3 +10,8 @@
 .section {
 	padding-block: clamp(72px, 9vw, 144px);
 }
+
+.section-container {
+	inline-size: min(100% - clamp(48px, 7.5vw, 180px), 2240px);
+	margin-inline: auto;
+}

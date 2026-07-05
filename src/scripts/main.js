@@ -512,6 +512,137 @@ if (isMenuReady) {
 	});
 }
 
+const sectionTitles = document.querySelectorAll("[data-section-title]");
+
+const createSectionTitleLetter = (letter, index) => {
+	const element = document.createElement("span");
+
+	element.className = "section-title__letter";
+	element.textContent = letter === " " ? "\u00A0" : letter;
+	element.style.setProperty("--section-letter-delay", `${index * 34}ms`);
+
+	return element;
+};
+
+const prepareSectionTitleAnimations = () => {
+	sectionTitles.forEach((title) => {
+		if (
+			!(title instanceof HTMLElement) ||
+			title.dataset.lettersReady === "true"
+		) {
+			return;
+		}
+
+		let titleLines = Array.from(title.children).filter(
+			(element) => element instanceof HTMLElement && element.matches("span"),
+		);
+
+		if (titleLines.length === 0) {
+			const text = title.textContent ?? "";
+			const line = document.createElement("span");
+
+			line.textContent = text;
+			title.textContent = "";
+			title.append(line);
+
+			titleLines = [line];
+		}
+
+		let letterIndex = 0;
+
+		titleLines.forEach((line) => {
+			const text = line.textContent ?? "";
+
+			line.classList.add("section-title__line");
+			line.textContent = "";
+
+			Array.from(text).forEach((letter) => {
+				line.append(createSectionTitleLetter(letter, letterIndex));
+				letterIndex += 1;
+			});
+		});
+
+		title.dataset.lettersReady = "true";
+	});
+};
+
+const getSectionTitleTarget = (title) => {
+	const section = title.closest("section");
+
+	if (section instanceof HTMLElement) {
+		return section;
+	}
+
+	return title.parentElement;
+};
+
+const showAnimatedSection = (section) => {
+	if (!(section instanceof HTMLElement)) {
+		return;
+	}
+
+	const revealSection = () => {
+		section.classList.add("is-section-visible");
+
+		if (section.classList.contains("about-company")) {
+			section.classList.add("is-about-visible");
+		}
+	};
+
+	if (body.classList.contains("is-preloading")) {
+		window.setTimeout(revealSection, PRELOADER_HIDE_DELAY + 160);
+		return;
+	}
+
+	revealSection();
+};
+
+const observeSectionTitleAnimations = () => {
+	const animatedSections = new Set();
+
+	sectionTitles.forEach((title) => {
+		if (!(title instanceof HTMLElement)) {
+			return;
+		}
+
+		const section = getSectionTitleTarget(title);
+
+		if (!(section instanceof HTMLElement) || animatedSections.has(section)) {
+			return;
+		}
+
+		animatedSections.add(section);
+	});
+
+	if (animatedSections.size === 0) {
+		return;
+	}
+
+	const sectionObserver = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting) {
+					return;
+				}
+
+				showAnimatedSection(entry.target);
+				sectionObserver.unobserve(entry.target);
+			});
+		},
+		{
+			threshold: 0.24,
+			rootMargin: "0px 0px -12% 0px",
+		},
+	);
+
+	animatedSections.forEach((section) => {
+		sectionObserver.observe(section);
+	});
+};
+
+prepareSectionTitleAnimations();
+observeSectionTitleAnimations();
+
 const revealElements = document.querySelectorAll(".reveal");
 
 if (revealElements.length > 0) {
