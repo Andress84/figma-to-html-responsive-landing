@@ -12,6 +12,41 @@
   </head>
 
   <body>
+
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__stage">
+      <div class="preloader__mark" data-preloader-mark>
+        <svg class="preloader__frame" viewBox="0 0 100 100" aria-hidden="true">
+          <rect
+            class="preloader__frame-base"
+            x="1"
+            y="1"
+            width="98"
+            height="98"
+            pathLength="100"
+          />
+          <rect
+            class="preloader__frame-progress"
+            x="1"
+            y="1"
+            width="98"
+            height="98"
+            pathLength="100"
+          />
+        </svg>
+
+        <span class="preloader__logo" aria-hidden="true">
+          <span class="preloader__logo-base"></span>
+          <span class="preloader__logo-fill"></span>
+        </span>
+      </div>
+
+      <div class="preloader__counter">
+        <span data-preloader-counter>0</span>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -22,44 +57,134 @@
       </a>
 
       <div class="site-header__actions">
-        <button class="site-header__search" type="button" aria-label="Open search">
-          <span class="site-header__search-icon" aria-hidden="true"></span>
-        </button>
+        <search aria-label="Site search">
+          <form class="site-header__search" action="/" method="get" data-search-form>
+            <button
+              class="site-header__search-submit"
+              type="button"
+              aria-label="Open search"
+              aria-controls="site-search"
+              aria-expanded="false"
+              data-search-toggle
+            >
+              <span class="site-header__search-icon" aria-hidden="true"></span>
+            </button>
+
+            <label class="visually-hidden" for="site-search">Search</label>
+
+            <input
+              class="site-header__search-input"
+              id="site-search"
+              name="s"
+              type="search"
+              placeholder="Search Here"
+              autocomplete="off"
+              tabindex="-1"
+              data-search-input
+            />
+
+            <button
+              class="site-header__search-close"
+              type="button"
+              aria-label="Close search"
+              data-search-close
+            >
+              <span class="site-header__search-close-icon" aria-hidden="true"></span>
+            </button>
+          </form>
+        </search>
 
         <button
-          class="site-header__menu-toggle"
-          type="button"
-          aria-label="Open primary navigation"
-          aria-controls="primary-navigation"
-          aria-expanded="false"
-        >
-          <span class="site-header__menu-line" aria-hidden="true"></span>
-          <span class="site-header__menu-line" aria-hidden="true"></span>
-          <span class="site-header__menu-line" aria-hidden="true"></span>
+            class="site-header__menu-toggle"
+            type="button"
+            aria-label="Open primary navigation"
+            aria-controls="primary-navigation"
+            aria-expanded="false"
+          >
+          <span class="site-header__menu-icon" aria-hidden="true">
+            <span class="site-header__menu-middle"></span>
+          </span>
         </button>
       </div>
 
-      <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation" hidden>
-        <ul class="site-nav__list">
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="#hero">Home</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="#about">About</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="#services">Services</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="#portfolio">Portfolio</a>
-          </li>
-          <li class="site-nav__item">
-            <a class="site-nav__link" href="#contact">Contact</a>
-          </li>
-        </ul>
-      </nav>
     </div>
   </header>
+
+  <nav
+    class="site-menu"
+    id="primary-navigation"
+    aria-label="Primary navigation"
+    hidden
+  >
+    <div class="site-menu__inner">
+      <div class="site-menu__panel site-menu__panel--brand" aria-hidden="true">
+        <div class="site-menu__brand">
+          <img
+            class="site-menu__brand-image"
+            src="/icons/main-logo.svg"
+            width="144"
+            height="134"
+            alt=""
+          />
+        </div>
+      </div>
+
+      <div class="site-menu__panel site-menu__panel--navigation">
+        <div class="site-menu__scroll">
+          <ol class="site-menu__list">
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#hero">
+                <span class="site-menu__number" aria-hidden="true">01</span>
+                <span class="site-menu__label">Home</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#about">
+                <span class="site-menu__number" aria-hidden="true">02</span>
+                <span class="site-menu__label">About</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#values">
+                <span class="site-menu__number" aria-hidden="true">03</span>
+                <span class="site-menu__label">Our Values</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#services">
+                <span class="site-menu__number" aria-hidden="true">04</span>
+                <span class="site-menu__label">Services</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#portfolio">
+                <span class="site-menu__number" aria-hidden="true">05</span>
+                <span class="site-menu__label">Portfolio</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#team">
+                <span class="site-menu__number" aria-hidden="true">06</span>
+                <span class="site-menu__label">Our Team</span>
+              </a>
+            </li>
+
+            <li class="site-menu__item">
+              <a class="site-menu__link" href="#contact">
+                <span class="site-menu__number" aria-hidden="true">07</span>
+                <span class="site-menu__label">Contacts</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </nav>
 
   <main class="site-main" id="main">
     <section class="offer-hero" id="hero" aria-labelledby="hero-title">

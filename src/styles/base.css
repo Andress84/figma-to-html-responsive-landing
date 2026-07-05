@@ -21,7 +21,7 @@ body {
 	-moz-osx-font-smoothing: grayscale;
 }
 
-body.is-nav-open {
+body.is-menu-open {
 	overflow: hidden;
 }
 
