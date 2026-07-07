@@ -643,6 +643,61 @@ const observeSectionTitleAnimations = () => {
 prepareSectionTitleAnimations();
 observeSectionTitleAnimations();
 
+const servicesSection = document.querySelector("[data-services]");
+const servicesTrack = document.querySelector("[data-services-track]");
+const servicesSlider = servicesTrack?.closest(".agency-services__slider");
+
+const isServicesSliderReady =
+	servicesSection instanceof HTMLElement &&
+	servicesTrack instanceof HTMLElement &&
+	servicesSlider instanceof HTMLElement;
+
+let servicesSliderFrameId = 0;
+
+const getClampedValue = (value, min, max) =>
+	Math.min(Math.max(value, min), max);
+
+const updateServicesSlider = () => {
+	if (!isServicesSliderReady || prefersReducedMotion.matches) {
+		return;
+	}
+
+	const sectionRect = servicesSection.getBoundingClientRect();
+	const viewportHeight = window.innerHeight;
+	const sliderWidth = servicesSlider.clientWidth;
+	const trackWidth = servicesTrack.scrollWidth;
+	const maxTranslate = Math.max(trackWidth - sliderWidth, 0);
+
+	const scrollRange = viewportHeight + sectionRect.height;
+	const rawProgress = (viewportHeight - sectionRect.top) / scrollRange;
+	const progress = getClampedValue(rawProgress, 0, 1);
+	const translateX = maxTranslate * progress * -1;
+
+	servicesTrack.style.setProperty("--services-track-x", `${translateX}px`);
+};
+
+const requestServicesSliderUpdate = () => {
+	if (!isServicesSliderReady || servicesSliderFrameId) {
+		return;
+	}
+
+	servicesSliderFrameId = window.requestAnimationFrame(() => {
+		updateServicesSlider();
+		servicesSliderFrameId = 0;
+	});
+};
+
+if (isServicesSliderReady) {
+	updateServicesSlider();
+
+	window.addEventListener("scroll", requestServicesSliderUpdate, {
+		passive: true,
+	});
+
+	window.addEventListener("resize", requestServicesSliderUpdate);
+	window.addEventListener("load", updateServicesSlider);
+}
+
 const revealElements = document.querySelectorAll(".reveal");
 
 if (revealElements.length > 0) {
