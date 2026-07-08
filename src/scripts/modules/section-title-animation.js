@@ -82,45 +82,33 @@ const prepareSectionTitleAnimations = (sectionTitles) => {
 };
 
 const observeSectionTitleAnimations = (sectionTitles) => {
-	const animatedSections = new Set();
+	const observedTitles = Array.from(sectionTitles).filter(isHTMLElement);
 
-	sectionTitles.forEach((title) => {
-		if (!isHTMLElement(title)) {
-			return;
-		}
-
-		const section = getSectionTitleTarget(title);
-
-		if (!isHTMLElement(section) || animatedSections.has(section)) {
-			return;
-		}
-
-		animatedSections.add(section);
-	});
-
-	if (animatedSections.size === 0) {
+	if (observedTitles.length === 0) {
 		return;
 	}
 
-	const sectionObserver = new IntersectionObserver(
+	const sectionTitleObserver = new IntersectionObserver(
 		(entries) => {
 			entries.forEach((entry) => {
-				if (!entry.isIntersecting) {
+				if (!entry.isIntersecting || !isHTMLElement(entry.target)) {
 					return;
 				}
 
-				showAnimatedSection(entry.target);
-				sectionObserver.unobserve(entry.target);
+				const section = getSectionTitleTarget(entry.target);
+
+				showAnimatedSection(section);
+				sectionTitleObserver.unobserve(entry.target);
 			});
 		},
 		{
-			threshold: 0.24,
-			rootMargin: "0px 0px -12% 0px",
+			threshold: 0.16,
+			rootMargin: "0px 0px -8% 0px",
 		},
 	);
 
-	animatedSections.forEach((section) => {
-		sectionObserver.observe(section);
+	observedTitles.forEach((title) => {
+		sectionTitleObserver.observe(title);
 	});
 };
 
