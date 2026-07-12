@@ -4,6 +4,16 @@
 @import url("./base.css");
 @import url("./layout.css");
 @import url("./components.css");
+@import url("./sections/offer-hero.css");
 @import url("./sections.css");
+@import url("./sections/about-company.css");
+@import url("./sections/agency-values.css");
+@import url("./sections/agency-services.css");
+@import url("./sections/agency-portfolio.css");
+@import url("./sections/agency-team.css");
+@import url("./sections/agency-contact.css");
+@import url("./sections/shared-section-layout.css");
+@import url("./sections/site-footer.css");
+@import url("./sections/scroll-effects.css");
 @import url("./utilities.css");
 @import url("./custom-cursor.css");

@@ -1,0 +1,19 @@
+/* Shared section heading alignment */
+.about-company__heading,
+.agency-values__heading,
+.agency-services__heading,
+.agency-portfolio__heading,
+.agency-team__heading,
+.agency-contact__heading {
+	column-gap: 0;
+	align-items: center;
+}
+
+.about-company__kicker,
+.agency-values__kicker,
+.agency-services__kicker,
+.agency-portfolio__kicker,
+.agency-team__kicker,
+.agency-contact__kicker {
+	align-self: center;
+}

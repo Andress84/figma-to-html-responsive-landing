@@ -1,0 +1,213 @@
+/* Awwwards-style scroll effects */
+.offer-hero__media {
+	inset: 0;
+	overflow: hidden;
+	transform: none;
+}
+
+@media (width < 700px) {
+	.offer-hero__image {
+		transform: translate3d(0, clamp(-34px, var(--parallax-y, 0px), 34px), 0)
+			scale(1.18);
+	}
+}
+
+.about-company__image-frame,
+.agency-services__slider,
+.agency-contact__brand {
+	transform: translate3d(0, var(--parallax-y, 0), 0);
+	will-change: transform;
+}
+
+.aww-reveal {
+	opacity: 0;
+	transform: translate3d(0, 46px, 0);
+	transition:
+		opacity 780ms ease,
+		transform 980ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition-delay: var(--aww-delay, 0ms);
+	will-change: opacity, transform;
+}
+
+.aww-reveal.is-aww-visible {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+/* Portfolio depth hover */
+.agency-portfolio__card.is-depth-active {
+	z-index: 3;
+	filter: drop-shadow(0 28px 48px rgb(0 0 0 / 32%));
+}
+
+.agency-portfolio__media::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: radial-gradient(
+		circle at var(--portfolio-glare-x, 50%) var(--portfolio-glare-y, 50%),
+		rgb(255 255 255 / 18%) 0%,
+		rgb(255 255 255 / 8%) 18%,
+		rgb(255 255 255 / 0%) 44%
+	);
+	opacity: var(--portfolio-glare-opacity, 0);
+	mix-blend-mode: screen;
+	transition: opacity 260ms ease;
+	pointer-events: none;
+}
+
+@media (width < 1300px) {
+	.about-company__heading,
+	.agency-values__heading,
+	.agency-services__heading,
+	.agency-portfolio__heading,
+	.agency-contact__heading {
+		grid-template-columns: 1fr;
+		row-gap: clamp(10px, 1.2vw, 16px);
+		align-items: start;
+	}
+
+	.about-company__kicker,
+	.agency-values__kicker,
+	.agency-services__kicker,
+	.agency-portfolio__kicker,
+	.agency-contact__kicker {
+		max-inline-size: none;
+		align-self: start;
+	}
+
+	.agency-team__heading {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: clamp(10px, 1.2vw, 16px) clamp(28px, 4vw, 72px);
+		align-items: center;
+	}
+
+	.agency-team__kicker {
+		grid-column: 1 / -1;
+		max-inline-size: none;
+		align-self: start;
+	}
+
+	.agency-team__title-group {
+		grid-column: 1;
+	}
+
+	.agency-team__controls {
+		grid-column: 2;
+		justify-self: end;
+	}
+
+	.about-company__copy,
+	.agency-values__grid,
+	.agency-services__intro-copy,
+	.agency-services__grid,
+	.agency-portfolio__filters,
+	.agency-portfolio__divider,
+	.agency-portfolio__grid,
+	.agency-portfolio__bottom-line,
+	.agency-team__content,
+	.agency-contact__body {
+		inline-size: 100%;
+		margin-inline-start: 0;
+	}
+
+	.about-company__visual {
+		padding-inline-start: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about-company__title-group::before {
+		animation: none;
+	}
+
+	.about-company__title-letter,
+	.about-company__subtitle,
+	.about-company__text p,
+	.about-company__media,
+	.about-company__wordmark,
+	.about-company__image-frame::before {
+		opacity: 1;
+		filter: none;
+		transform: none;
+		transition: none;
+	}
+
+	.agency-values__grid,
+	.agency-values__number,
+	.agency-values__arrow,
+	.agency-values__card-title,
+	.agency-values__text {
+		opacity: 1;
+		filter: none;
+		clip-path: none;
+		transform: none;
+		transition: none;
+	}
+
+	.agency-services__marquee-track {
+		animation: none;
+	}
+
+	.agency-services__item-title,
+	.agency-services__item-title span:last-child::before,
+	.agency-services__item-text {
+		opacity: 1;
+		filter: none;
+		transform: none;
+		transition: none;
+	}
+
+	.agency-portfolio__item,
+	.agency-portfolio__image,
+	.agency-portfolio__media::after,
+	.agency-portfolio__arrow,
+	.agency-portfolio__load-more {
+		transition: none;
+	}
+
+	.agency-portfolio__media,
+	.agency-portfolio__meta {
+		opacity: 1;
+		clip-path: inset(0);
+		transform: none;
+		transition: none;
+	}
+
+	.agency-portfolio__card,
+	.agency-portfolio__card.is-depth-active {
+		filter: none;
+		transform: none;
+		transition: none;
+	}
+
+	.agency-portfolio__media::before {
+		opacity: 0;
+		transition: none;
+	}
+
+	.agency-team__track,
+	.agency-team__image,
+	.agency-team__control {
+		transition: none;
+	}
+
+	.agency-contact__marquee-track,
+	.agency-contact__stat::before {
+		animation: none;
+	}
+
+	.offer-hero__media,
+	.offer-hero__content,
+	.about-company__image-frame,
+	.about-company__image,
+	.agency-services__slider,
+	.agency-contact__brand,
+	.aww-reveal,
+	.aww-reveal.is-aww-visible {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

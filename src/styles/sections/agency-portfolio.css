@@ -1,0 +1,421 @@
+/* Our portfolio services section */
+.agency-portfolio {
+	position: relative;
+	isolation: isolate;
+	overflow: visible;
+	padding-block: clamp(78px, 7vw, 138px) clamp(72px, 6.8vw, 128px);
+	color: var(--color-white);
+	background: transparent;
+}
+
+.agency-portfolio::before {
+	content: "";
+	position: absolute;
+	inset-block-end: -12%;
+	inset-inline-end: -18%;
+	z-index: -1;
+	inline-size: clamp(620px, 52vw, 1040px);
+	block-size: clamp(620px, 52vw, 1040px);
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		rgb(239 51 38 / 28%) 0%,
+		rgb(239 51 38 / 14%) 28%,
+		rgb(239 51 38 / 5%) 54%,
+		rgb(239 51 38 / 0%) 78%
+	);
+	filter: blur(72px);
+	opacity: 0.72;
+	pointer-events: none;
+}
+
+.agency-portfolio__inner {
+	position: relative;
+	z-index: 1;
+}
+
+.agency-portfolio__heading {
+	display: grid;
+	grid-template-columns:
+		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
+		minmax(0, 1fr);
+	align-items: start;
+}
+
+.agency-portfolio__kicker {
+	max-inline-size: 82px;
+	margin: 0;
+	color: var(--color-red);
+	font-size: clamp(13px, 0.78vw, 15px);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.agency-portfolio__title {
+	max-inline-size: 980px;
+}
+
+.agency-portfolio__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0;
+	min-inline-size: 0;
+	margin-block-start: clamp(44px, 3.6vw, 74px);
+	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	padding: 0;
+	border: 0;
+}
+
+.agency-portfolio__filter {
+	position: relative;
+	padding: 0;
+	border: 0;
+	color: rgb(255 255 255 / 88%);
+	background: transparent;
+	font: inherit;
+	font-size: clamp(14px, 0.78vw, 16px);
+	font-weight: 700;
+	line-height: 1.4;
+	cursor: pointer;
+	transition:
+		color 260ms ease,
+		opacity 260ms ease;
+}
+
+.agency-portfolio__filter:not(:last-child)::after {
+	content: "/";
+	margin-inline: 5px;
+	color: rgb(255 255 255 / 82%);
+}
+
+.agency-portfolio__filter:hover,
+.agency-portfolio__filter.is-active {
+	color: var(--color-white);
+}
+
+.agency-portfolio__filter:not(.is-active) {
+	opacity: 0.82;
+}
+
+.agency-portfolio__divider,
+.agency-portfolio__bottom-line {
+	inline-size: calc(
+		100% -
+		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
+	);
+	block-size: 1px;
+	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	background: rgb(255 255 255 / 64%);
+}
+
+.agency-portfolio__divider {
+	margin-block-start: clamp(34px, 2.8vw, 58px);
+}
+
+.agency-portfolio__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(56px, 5.2vw, 104px) clamp(58px, 5.6vw, 118px);
+	inline-size: calc(
+		100% -
+		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
+	);
+	margin-block-start: clamp(42px, 3.6vw, 70px);
+	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+}
+
+.agency-portfolio__item {
+	transition:
+		opacity 420ms ease,
+		filter 520ms ease,
+		transform 620ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.agency-portfolio__item[hidden] {
+	display: none;
+}
+
+.agency-portfolio__item.is-filter-hidden {
+	opacity: 0;
+	filter: blur(10px);
+	transform: translate3d(0, 26px, 0);
+	pointer-events: none;
+}
+
+.agency-portfolio__card {
+	position: relative;
+	display: block;
+	color: inherit;
+	text-decoration: none;
+	transform: perspective(1100px) rotateX(var(--portfolio-rotate-x, 0deg))
+		rotateY(var(--portfolio-rotate-y, 0deg))
+		translate3d(0, var(--portfolio-lift, 0), 0);
+	transform-style: preserve-3d;
+	transition:
+		transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+		filter 320ms ease;
+	will-change: transform;
+}
+
+.agency-portfolio__media {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	aspect-ratio: 1.28;
+	background: rgb(255 255 255 / 6%);
+	opacity: 0;
+	clip-path: inset(0 0 14% 0);
+	transform: translate3d(0, 34px, 0);
+	transition:
+		opacity 760ms ease,
+		clip-path 920ms cubic-bezier(0.76, 0, 0.24, 1),
+		transform 920ms cubic-bezier(0.76, 0, 0.24, 1);
+	transition-delay: var(--portfolio-item-delay, 0ms);
+	will-change: opacity, clip-path, transform;
+}
+
+.agency-portfolio__item.is-portfolio-visible .agency-portfolio__media {
+	opacity: 1;
+	clip-path: inset(0);
+	transform: translate3d(0, 0, 0);
+}
+
+.agency-portfolio__item:nth-child(1) {
+	--portfolio-item-delay: 120ms;
+}
+
+.agency-portfolio__item:nth-child(2) {
+	--portfolio-item-delay: 220ms;
+}
+
+.agency-portfolio__item:nth-child(3) {
+	--portfolio-item-delay: 320ms;
+}
+
+.agency-portfolio__item:nth-child(4) {
+	--portfolio-item-delay: 420ms;
+}
+
+.agency-portfolio__item:nth-child(5) {
+	--portfolio-item-delay: 520ms;
+}
+
+.agency-portfolio__item:nth-child(6) {
+	--portfolio-item-delay: 620ms;
+}
+
+.agency-portfolio__item:nth-child(7) {
+	--portfolio-item-delay: 720ms;
+}
+
+.agency-portfolio__item:nth-child(8) {
+	--portfolio-item-delay: 820ms;
+}
+
+.agency-portfolio__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: linear-gradient(
+		180deg,
+		rgb(0 0 0 / 8%) 0%,
+		rgb(0 0 0 / 34%) 100%
+	);
+	opacity: 0.74;
+	transition: opacity 420ms ease;
+	pointer-events: none;
+}
+
+.agency-portfolio__image {
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+	filter: saturate(0.9) contrast(1.02);
+	transform: scale(1.001);
+	transition:
+		filter 520ms ease,
+		transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.agency-portfolio__meta {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(42px, 3.2vw, 72px);
+	gap: clamp(18px, 1.6vw, 32px);
+	align-items: center;
+	margin-block-start: clamp(24px, 1.9vw, 38px);
+	opacity: 0;
+	transform: translate3d(0, 18px, 0);
+	transition:
+		opacity 620ms ease,
+		transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+	transition-delay: calc(var(--portfolio-item-delay, 0ms) + 180ms);
+	will-change: opacity, transform;
+}
+
+.agency-portfolio__item.is-portfolio-visible .agency-portfolio__meta {
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+}
+
+.agency-portfolio__name {
+	color: var(--color-white);
+	font-size: clamp(22px, 1.44vw, 30px);
+	font-weight: 400;
+	line-height: 1.16;
+	text-transform: uppercase;
+}
+
+.agency-portfolio__arrow {
+	position: relative;
+	justify-self: end;
+	inline-size: clamp(42px, 3.2vw, 72px);
+	block-size: 2px;
+	background: var(--color-red);
+	transform: translateX(0);
+	transition:
+		background 320ms ease,
+		transform 420ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.agency-portfolio__arrow::after {
+	content: "";
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 0;
+	inline-size: clamp(9px, 0.7vw, 14px);
+	block-size: clamp(9px, 0.7vw, 14px);
+	border-block-start: 2px solid var(--color-red);
+	border-inline-end: 2px solid var(--color-red);
+	transform: translateY(-50%) rotate(45deg);
+	transition: border-color 320ms ease;
+}
+
+.agency-portfolio__card:hover .agency-portfolio__image {
+	filter: saturate(1.04) contrast(1.06);
+	transform: scale(1.045);
+}
+
+.agency-portfolio__card:hover .agency-portfolio__media::after {
+	opacity: 0.42;
+}
+
+.agency-portfolio__card:hover .agency-portfolio__arrow {
+	transform: translateX(8px);
+}
+
+.agency-portfolio__actions {
+	display: flex;
+	justify-content: center;
+	margin-block-start: clamp(62px, 5.2vw, 104px);
+}
+
+.agency-portfolio__load-more {
+	padding: 0;
+	border: 0;
+	color: rgb(255 255 255 / 82%);
+	background: transparent;
+	font: inherit;
+	font-size: clamp(16px, 0.82vw, 18px);
+	font-weight: 400;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
+	cursor: pointer;
+	transition:
+		color 260ms ease,
+		transform 320ms ease;
+}
+
+.agency-portfolio__load-more:hover {
+	color: var(--color-white);
+	transform: translateY(-2px);
+}
+
+.agency-portfolio__bottom-line {
+	margin-block-start: clamp(48px, 4.2vw, 84px);
+}
+
+@media (width < 2000px) {
+	.agency-portfolio {
+		padding-block: clamp(78px, 4vw, 118px) clamp(72px, 6.8vw, 128px);
+	}
+}
+
+@media (width < 1100px) {
+	.agency-portfolio__heading {
+		grid-template-columns: 1fr;
+		gap: 18px;
+	}
+
+	.agency-portfolio__kicker {
+		max-inline-size: none;
+	}
+
+	.agency-portfolio__filters,
+	.agency-portfolio__divider,
+	.agency-portfolio__grid,
+	.agency-portfolio__bottom-line {
+		inline-size: 100%;
+		margin-inline-start: 0;
+	}
+
+	.agency-portfolio__actions {
+		margin-block-start: clamp(122px, 6.2vw, 144px);
+	}
+}
+
+@media (width < 900px) {
+	.agency-portfolio__actions {
+		margin-block-start: clamp(80px, 4.2vw, 124px);
+	}
+}
+
+@media (width < 780px) {
+	.agency-portfolio {
+		padding-block: 68px 86px;
+	}
+
+	.agency-portfolio__grid {
+		grid-template-columns: 1fr;
+		gap: 54px;
+	}
+
+	.agency-portfolio__filters {
+		row-gap: 8px;
+	}
+
+	.agency-portfolio__media {
+		aspect-ratio: 1.22;
+	}
+
+	.agency-portfolio__meta {
+		margin-block-start: 20px;
+	}
+
+	.agency-portfolio__name {
+		font-size: clamp(20px, 5vw, 26px);
+	}
+}
+
+@media (width < 520px) {
+	.agency-portfolio__filters {
+		max-inline-size: 320px;
+	}
+
+	.agency-portfolio__filter {
+		font-size: 12px;
+	}
+
+	.agency-portfolio__meta {
+		grid-template-columns: minmax(0, 1fr) 46px;
+	}
+
+	.agency-portfolio__arrow {
+		inline-size: 46px;
+	}
+
+	.agency-portfolio__name {
+		font-size: clamp(20px, 4vw, 22px);
+	}
+}
