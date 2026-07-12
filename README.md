@@ -2,6 +2,10 @@
 
 Responsive Figma to HTML/CSS/JavaScript landing page demo for a fictional creative agency.
 
+## Live Demo
+
+[Open the live demo](https://andress84.github.io/figma-to-html-responsive-landing/)
+
 This project demonstrates a professional front-end workflow for converting a Figma design into semantic, responsive, accessible, lightweight, and production-ready HTML, CSS, and JavaScript.
 
 ## Project Purpose
