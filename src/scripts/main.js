@@ -12,6 +12,7 @@ import { initCurrentYear } from "./modules/current-year.js";
 import { initBackToTop } from "./modules/back-to-top.js";
 import { initSmoothScroll } from "./modules/smooth-scroll.js";
 import { initScrollEffects } from "./modules/scroll-effects.js";
+import { initDemoContactForm } from "./modules/demo-contact-form.js";
 
 initCustomCursor();
 initSmoothScroll();
@@ -27,3 +28,4 @@ initCurrentYear();
 initBackToTop();
 initRevealAnimations();
 initPreloader();
+initDemoContactForm();

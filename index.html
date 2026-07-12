@@ -1331,16 +1331,21 @@
             </p>
           </div>
 
-          <form class="agency-contact__form" action="#" method="post">
+          <form
+            class="agency-contact__form"
+            data-demo-contact-form
+            aria-describedby="contact-demo-note"
+          >
             <div class="agency-contact__form-grid">
               <label class="agency-contact__field">
                 <span class="visually-hidden">Your name</span>
                 <input
                   class="agency-contact__input"
                   type="text"
-                  name="name"
                   placeholder="Your name"
-                  autocomplete="name"
+                  autocomplete="off"
+                  readonly
+                  aria-readonly="true"
                 />
               </label>
 
@@ -1349,9 +1354,10 @@
                 <input
                   class="agency-contact__input"
                   type="tel"
-                  name="phone"
                   placeholder="Your phone"
-                  autocomplete="tel"
+                  autocomplete="off"
+                  readonly
+                  aria-readonly="true"
                 />
               </label>
 
@@ -1360,21 +1366,39 @@
                 <input
                   class="agency-contact__input"
                   type="email"
-                  name="email"
                   placeholder="Email"
-                  autocomplete="email"
+                  autocomplete="off"
+                  readonly
+                  aria-readonly="true"
                 />
               </label>
             </div>
 
             <div class="agency-contact__form-footer">
-              <button class="agency-contact__submit" type="submit">
-                <span class="agency-contact__submit-label">Send</span>
+              <button
+                class="agency-contact__submit"
+                type="button"
+                data-demo-contact-button
+              >
+                <span class="agency-contact__submit-label">Demo only</span>
               </button>
 
-              <p class="agency-contact__privacy">
-                By clicking “Send request”, you agree to the Privacy Policy.
-              </p>
+              <div class="agency-contact__form-notice">
+                <p
+                  class="agency-contact__privacy"
+                  id="contact-demo-note"
+                >
+                  Demo interface only. No data is sent or stored.
+                  Please communicate through Upwork.
+                </p>
+
+                <p
+                  class="agency-contact__status"
+                  role="status"
+                  aria-live="polite"
+                  data-demo-contact-status
+                ></p>
+              </div>
             </div>
           </form>
         </div>
@@ -1404,36 +1428,22 @@
         <div class="site-footer__content">
           <div class="site-footer__line" aria-hidden="true"></div>
 
-          <address class="site-footer__item site-footer__address">
-            <span>Los Angeles, California</span>
-            <span>Creative Strategy &amp; Marketing Agency</span>
-          </address>
+          <div class="site-footer__demo">
+            <address class="site-footer__item site-footer__address">
+              <span>Creative Strategy &amp; Marketing Agency</span>
+              <span>Fictional demo project</span>
+            </address>
 
-          <a class="site-footer__item site-footer__link" href="tel:+12135550198">
-            +1 (213) 555-0198
-          </a>
+            <div class="site-footer__demo-notes">
+              <p class="site-footer__demo-note">
+                Contact via Upwork
+              </p>
 
-          <a
-            class="site-footer__item site-footer__link"
-            href="mailto:hello@envyus.agency"
-          >
-            hello@envyus.agency
-          </a>
-
-          <a
-            class="site-footer__social"
-            href="https://www.instagram.com/"
-            aria-label="ENVY/US Instagram"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              class="site-footer__social-icon"
-              src="/icons/footer-instagram.svg"
-              alt=""
-              aria-hidden="true"
-            />
-          </a>
+              <p class="site-footer__demo-note">
+                Demo contact details removed
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
