@@ -110,6 +110,13 @@
 	border-radius: 999px;
 }
 
+@media (width < 1300px) {
+	.site-header__search-icon {
+		inline-size: 16px;
+		block-size: 16px;
+	}
+}
+
 .site-header__search-icon::after {
 	content: "";
 	position: absolute;
@@ -613,21 +620,41 @@ body.is-menu-open .site-menu__item:nth-child(7) {
 }
 
 @media (width < 900px) {
+	.site-menu {
+		background: var(--color-black);
+		transform: translate3d(0, -100%, 0);
+		transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+		pointer-events: none;
+	}
+
+	.is-menu-open .site-menu {
+		transform: translate3d(0, 0, 0);
+		pointer-events: auto;
+	}
+
 	.site-menu__inner {
 		grid-template-columns: 1fr;
+		block-size: 100svh;
 	}
 
 	.site-menu__panel--brand {
-		min-block-size: 34svh;
+		display: none;
 	}
 
 	.site-menu__panel--navigation {
-		min-block-size: 66svh;
+		grid-column: 1 / -1;
+		inline-size: 100%;
+		min-block-size: 100svh;
+		background: var(--color-black);
+		transform: none;
+		transition: none;
 	}
 
 	.site-menu__scroll {
-		max-block-size: 66svh;
-		padding: 48px 28px 72px;
+		max-block-size: 100svh;
+		block-size: 100svh;
+		padding: clamp(96px, 14svh, 150px) clamp(28px, 7vw, 72px)
+			clamp(56px, 8svh, 90px);
 	}
 
 	.site-menu__link {
@@ -642,27 +669,34 @@ body.is-menu-open .site-menu__item:nth-child(7) {
 
 @media (width < 560px) {
 	.site-menu__panel--brand {
-		min-block-size: 30svh;
+		display: none;
 	}
 
 	.site-menu__panel--navigation {
-		min-block-size: 70svh;
+		min-block-size: 100svh;
+		block-size: 100svh;
 	}
 
 	.site-menu__scroll {
-		max-block-size: 70svh;
-	}
-
-	.site-menu__brand {
-		inline-size: 126px;
+		block-size: 100svh;
+		max-block-size: 100svh;
+		padding: clamp(100px, 12svh, 128px) 24px
+			max(96px, env(safe-area-inset-bottom));
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.site-menu__list {
-		gap: 32px;
+		gap: clamp(26px, 4vh, 32px);
+		padding-block-end: 32px;
 	}
 
 	.site-menu__label {
-		font-size: clamp(36px, 13vw, 58px);
+		font-size: clamp(36px, 11vw, 52px);
+	}
+
+	.site-menu__panel--navigation::after {
+		display: none;
 	}
 }
 
@@ -673,7 +707,7 @@ body.is-menu-open .site-menu__item:nth-child(7) {
 	}
 
 	.site-header__actions {
-		gap: 28px;
+		gap: 18px;
 	}
 
 	.site-header__search {
@@ -692,27 +726,168 @@ body.is-menu-open .site-menu__item:nth-child(7) {
 		block-size: 34px;
 	}
 
-	.site-header__search-icon {
-		inline-size: 20px;
-		block-size: 20px;
-		border-width: 3px;
-	}
-
-	.site-header__search-icon::after {
-		inline-size: 13px;
-		block-size: 3px;
-		inset-inline-end: -10px;
-		inset-block-end: -6px;
-	}
-
 	.site-header__search-input {
 		padding-inline: 14px;
-		font-size: 20px;
 	}
 
 	.site-header__menu-toggle {
 		--menu-toggle-size: 58px;
 		--menu-icon-size: 32px;
 		--menu-line-height: 3px;
+	}
+}
+
+@media (width < 600px) {
+	body.is-search-open {
+		overflow: hidden;
+	}
+
+	.site-header__actions {
+		align-items: center;
+	}
+
+	.site-header__search:not(.is-search-open, .is-search-closing) {
+		grid-template-columns: 58px 0 0;
+		inline-size: 58px;
+		block-size: 58px;
+		padding: 0;
+	}
+
+	.site-header__search:not(.is-search-open, .is-search-closing)
+		.site-header__search-submit {
+		inline-size: 58px;
+		block-size: 58px;
+	}
+
+	.site-header__search:not(.is-search-open, .is-search-closing)
+		.site-header__search-close {
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.site-header__search.is-search-open,
+	.site-header__search.is-search-closing {
+		position: fixed;
+		inset: 0;
+		z-index: 120;
+		display: grid;
+		grid-template-columns: 42px minmax(0, 1fr);
+		align-content: center;
+		align-items: center;
+		column-gap: 18px;
+		inline-size: auto;
+		max-inline-size: none;
+		block-size: auto;
+		max-block-size: none;
+		padding-inline: 5vw;
+		overflow: hidden;
+		color: var(--color-white);
+		background: var(--color-black);
+		opacity: 1;
+		pointer-events: auto;
+		transition: none;
+		will-change: transform;
+	}
+
+	.site-header__search.is-search-open {
+		animation: mobile-search-panel-open 680ms cubic-bezier(0.76, 0, 0.24, 1)
+			both;
+	}
+
+	.site-header__search.is-search-closing {
+		animation: mobile-search-panel-close 520ms cubic-bezier(0.76, 0, 0.24, 1)
+			both;
+	}
+
+	.site-header__search-submit {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		place-items: center;
+		inline-size: 42px;
+		block-size: 42px;
+		color: var(--color-white);
+	}
+
+	.site-header__search-input {
+		min-inline-size: 0;
+		inline-size: 100%;
+		padding: 16px 4px;
+		border: 0;
+		border-block-end: 1px solid rgb(255 255 255 / 46%);
+		color: var(--color-white);
+		background: transparent;
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, 20px, 0);
+		transition:
+			opacity 360ms ease 260ms,
+			transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+	}
+
+	.site-header__search-input::placeholder {
+		color: rgb(255 255 255 / 48%);
+	}
+
+	.site-header__search.is-search-open .site-header__search-input {
+		opacity: 1;
+		pointer-events: auto;
+		transform: translate3d(0, 0, 0);
+	}
+
+	.site-header__search.is-search-closing .site-header__search-input {
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, -18px, 0);
+		transition:
+			opacity 160ms ease,
+			transform 240ms ease;
+	}
+
+	/* Крестик справа сверху */
+	.site-header__search-close {
+		position: absolute;
+		inset-block-start: clamp(24px, 6vw, 40px);
+		inset-inline: auto 5vw;
+		z-index: 3;
+		display: grid;
+		place-items: center;
+		inline-size: 46px;
+		block-size: 46px;
+		color: var(--color-white);
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.site-header__search.is-search-open .site-header__search-close {
+		visibility: visible;
+		opacity: 1;
+		pointer-events: auto;
+		transition: opacity 180ms ease 260ms;
+	}
+
+	/* Крестик исчезает в начале закрытия и больше не прыгает к лупе */
+	.site-header__search.is-search-closing .site-header__search-close {
+		visibility: visible;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 120ms ease;
+	}
+
+	.site-header__search-close-icon::before,
+	.site-header__search-close-icon::after {
+		inline-size: 28px;
+		background: var(--color-white);
+	}
+
+	.site-header__actions:has(.site-header__search.is-search-open)
+		.site-header__menu-toggle,
+	.site-header__actions:has(.site-header__search.is-search-closing)
+		.site-header__menu-toggle {
+		opacity: 0;
+		pointer-events: none;
+		transform: translate3d(0, -14px, 0);
 	}
 }

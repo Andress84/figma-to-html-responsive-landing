@@ -16,6 +16,13 @@
 	margin-inline: auto;
 }
 
+@media (width < 1300px) {
+	.section-container {
+		inline-size: min(100% - clamp(32px, 5vw, 72px), 2240px);
+		margin-inline: auto;
+	}
+}
+
 .page-background {
 	position: fixed;
 	inset: 0;
