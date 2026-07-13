@@ -47,6 +47,7 @@ export const initTeamSlider = () => {
 	let loopResetId = 0;
 	let isDragging = false;
 	let hasDragged = false;
+	let isSectionVisible = true;
 
 	const cloneSlide = (slide) => {
 		const clone = slide.cloneNode(true);
@@ -203,7 +204,12 @@ export const initTeamSlider = () => {
 	const startAutoplay = () => {
 		stopAutoplay();
 
-		if (prefersReducedMotion.matches || originalSlideCount <= 1) {
+		if (
+			prefersReducedMotion.matches ||
+			originalSlideCount <= 1 ||
+			document.hidden ||
+			!isSectionVisible
+		) {
 			return;
 		}
 
@@ -258,6 +264,17 @@ export const initTeamSlider = () => {
 		}
 
 		startAutoplay();
+	};
+
+	const syncAutoplayState = () => {
+		if (document.hidden || !isSectionVisible || isDragging) {
+			stopAutoplay();
+			return;
+		}
+
+		if (!slider.matches(":hover")) {
+			startAutoplay();
+		}
 	};
 
 	const startDragging = (event) => {
@@ -353,7 +370,7 @@ export const initTeamSlider = () => {
 		prevButton.addEventListener("click", () => {
 			stopAutoplay();
 			goToIndex(currentIndex - 1);
-			startAutoplay();
+			syncAutoplayState();
 		});
 	}
 
@@ -361,7 +378,7 @@ export const initTeamSlider = () => {
 		nextButton.addEventListener("click", () => {
 			stopAutoplay();
 			goToIndex(currentIndex + 1);
-			startAutoplay();
+			syncAutoplayState();
 		});
 	}
 
@@ -383,6 +400,27 @@ export const initTeamSlider = () => {
 	window.addEventListener("load", () => {
 		goToIndex(currentIndex, { animate: false });
 	});
+	document.addEventListener("visibilitychange", syncAutoplayState);
+
+	if ("IntersectionObserver" in window) {
+		const visibilityObserver = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.target !== teamSection) {
+						return;
+					}
+
+					isSectionVisible = entry.isIntersecting;
+					syncAutoplayState();
+				});
+			},
+			{
+				threshold: 0.08,
+			},
+		);
+
+		visibilityObserver.observe(teamSection);
+	}
 
 	setupLoopSlides();
 	goToIndex(minLoopIndex, { animate: false });

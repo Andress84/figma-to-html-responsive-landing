@@ -9,6 +9,8 @@ const shouldEnableSmoothScroll = () =>
 	!prefersReducedMotion.matches;
 
 export const initSmoothScroll = () => {
+	let resizeFrameId = 0;
+
 	if (!shouldEnableSmoothScroll()) {
 		return null;
 	}
@@ -30,9 +32,31 @@ export const initSmoothScroll = () => {
 			node.closest(".site-menu, .site-header__search, [data-native-scroll]"),
 	});
 
-	window.addEventListener("resize", () => {
-		lenis.resize();
+	const scheduleLenisResize = () => {
+		if (resizeFrameId) {
+			return;
+		}
+
+		resizeFrameId = window.requestAnimationFrame(() => {
+			resizeFrameId = 0;
+
+			if (!document.hidden) {
+				lenis.resize();
+			}
+		});
+	};
+
+	document.addEventListener("visibilitychange", () => {
+		if (document.hidden) {
+			lenis.stop();
+			return;
+		}
+
+		lenis.start();
+		scheduleLenisResize();
 	});
+
+	window.addEventListener("resize", scheduleLenisResize);
 
 	return lenis;
 };

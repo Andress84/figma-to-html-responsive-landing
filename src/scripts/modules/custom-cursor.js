@@ -11,16 +11,23 @@ const customCursorInteractiveSelector = [
 	"[data-cursor-target]",
 ].join(",");
 
+const CUSTOM_CURSOR_QUERY = "(hover: hover) and (pointer: fine)";
+const ACTIVE_CLASS = "has-custom-cursor";
+const READY_CLASS = "has-custom-cursor-ready";
+
 export const initCustomCursor = () => {
 	const customCursor = document.querySelector("[data-custom-cursor]");
-	const customCursorMediaQuery = window.matchMedia(
-		"(hover: hover) and (pointer: fine)",
-	);
-	const isCustomCursorReady = isHTMLElement(customCursor);
 
+	if (!isHTMLElement(customCursor)) {
+		return;
+	}
+
+	const customCursorMediaQuery = window.matchMedia(CUSTOM_CURSOR_QUERY);
 	let customCursorAnimationFrame = 0;
 	let customCursorX = -100;
 	let customCursorY = -100;
+	let hasPointerPosition = false;
+	let isCursorEnabled = false;
 
 	const getCustomCursorInteractiveElement = (target) => {
 		if (!(target instanceof Element)) {
@@ -41,54 +48,87 @@ export const initCustomCursor = () => {
 	};
 
 	const renderCustomCursor = () => {
-		if (!isCustomCursorReady) {
-			return;
-		}
-
 		customCursor.style.setProperty("--cursor-x", `${customCursorX}px`);
 		customCursor.style.setProperty("--cursor-y", `${customCursorY}px`);
 		customCursorAnimationFrame = 0;
 	};
 
-	const updateCustomCursorPosition = (event) => {
-		customCursorX = event.clientX;
-		customCursorY = event.clientY;
-
-		if (customCursorAnimationFrame === 0) {
-			customCursorAnimationFrame =
-				window.requestAnimationFrame(renderCustomCursor);
-		}
-	};
-
-	const showCustomCursor = () => {
-		if (!isCustomCursorReady) {
+	const requestRenderCustomCursor = () => {
+		if (customCursorAnimationFrame !== 0) {
 			return;
 		}
 
+		customCursorAnimationFrame =
+			window.requestAnimationFrame(renderCustomCursor);
+	};
+
+	const canShowCustomCursor = () =>
+		isCursorEnabled && hasPointerPosition && !document.hidden;
+
+	const showCustomCursor = () => {
+		if (!canShowCustomCursor()) {
+			return;
+		}
+
+		document.documentElement.classList.add(READY_CLASS);
 		customCursor.classList.add("is-visible");
 	};
 
 	const hideCustomCursor = () => {
-		if (!isCustomCursorReady) {
+		customCursor.classList.remove("is-visible", "is-hovering", "is-pressed");
+		document.documentElement.classList.remove(READY_CLASS);
+	};
+
+	const enableCustomCursor = () => {
+		if (isCursorEnabled) {
 			return;
 		}
 
-		customCursor.classList.remove("is-visible", "is-hovering", "is-pressed");
+		isCursorEnabled = true;
+		document.documentElement.classList.add(ACTIVE_CLASS);
+		showCustomCursor();
 	};
 
-	if (!isCustomCursorReady || !customCursorMediaQuery.matches) {
-		return;
-	}
+	const disableCustomCursor = () => {
+		isCursorEnabled = false;
+		hideCustomCursor();
+		document.documentElement.classList.remove(ACTIVE_CLASS);
+	};
 
-	document.documentElement.classList.add("has-custom-cursor");
+	const updateCustomCursorPosition = (event) => {
+		if (!isCursorEnabled || event.pointerType !== "mouse") {
+			return;
+		}
 
-	window.addEventListener("pointermove", updateCustomCursorPosition);
+		customCursorX = event.clientX;
+		customCursorY = event.clientY;
+		hasPointerPosition = true;
+
+		requestRenderCustomCursor();
+		showCustomCursor();
+	};
+
+	const syncCustomCursorCapability = () => {
+		if (customCursorMediaQuery.matches) {
+			enableCustomCursor();
+			return;
+		}
+
+		disableCustomCursor();
+	};
+
+	window.addEventListener("pointermove", updateCustomCursorPosition, {
+		passive: true,
+	});
 
 	document.addEventListener("pointerenter", showCustomCursor);
 	document.addEventListener("pointerleave", hideCustomCursor);
 
 	document.addEventListener("pointerover", (event) => {
-		if (getCustomCursorInteractiveElement(event.target) === null) {
+		if (
+			!isCursorEnabled ||
+			getCustomCursorInteractiveElement(event.target) === null
+		) {
 			return;
 		}
 
@@ -96,6 +136,10 @@ export const initCustomCursor = () => {
 	});
 
 	document.addEventListener("pointerout", (event) => {
+		if (!isCursorEnabled) {
+			return;
+		}
+
 		const interactiveElement = getCustomCursorInteractiveElement(event.target);
 
 		if (interactiveElement === null) {
@@ -113,6 +157,10 @@ export const initCustomCursor = () => {
 	});
 
 	window.addEventListener("pointerdown", () => {
+		if (!isCursorEnabled) {
+			return;
+		}
+
 		customCursor.classList.add("is-pressed");
 	});
 
@@ -121,4 +169,15 @@ export const initCustomCursor = () => {
 	});
 
 	window.addEventListener("blur", hideCustomCursor);
+	window.addEventListener("focus", showCustomCursor);
+	document.addEventListener("visibilitychange", () => {
+		if (document.hidden) {
+			hideCustomCursor();
+			return;
+		}
+
+		showCustomCursor();
+	});
+	customCursorMediaQuery.addEventListener("change", syncCustomCursorCapability);
+	syncCustomCursorCapability();
 };

@@ -13,7 +13,11 @@ export const initServicesSlider = () => {
 	let servicesSliderFrameId = 0;
 
 	const updateServicesSlider = () => {
-		if (!isServicesSliderReady || prefersReducedMotion.matches) {
+		if (
+			!isServicesSliderReady ||
+			prefersReducedMotion.matches ||
+			document.hidden
+		) {
 			return;
 		}
 
@@ -54,4 +58,5 @@ export const initServicesSlider = () => {
 
 	window.addEventListener("resize", requestServicesSliderUpdate);
 	window.addEventListener("load", updateServicesSlider);
+	document.addEventListener("visibilitychange", requestServicesSliderUpdate);
 };

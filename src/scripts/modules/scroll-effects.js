@@ -128,6 +128,11 @@ const initParallaxEffects = () => {
 	let rafId = 0;
 
 	const updateParallax = () => {
+		if (document.hidden) {
+			rafId = 0;
+			return;
+		}
+
 		const viewportHeight = window.innerHeight || 1;
 		const viewportCenter = viewportHeight / 2;
 
@@ -159,6 +164,7 @@ const initParallaxEffects = () => {
 	window.addEventListener("scroll", requestUpdate, { passive: true });
 	window.addEventListener("resize", requestUpdate);
 	window.addEventListener("load", requestUpdate);
+	document.addEventListener("visibilitychange", requestUpdate);
 
 	updateParallax();
 };
@@ -177,13 +183,17 @@ const initHeroMouseParallax = () => {
 	let rafId = 0;
 	let mouseX = 0;
 	let mouseY = 0;
+	let heroRect = hero.getBoundingClientRect();
+	let isHeroVisible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+	let geometryFrameId = 0;
+
+	const updateHeroGeometry = () => {
+		heroRect = hero.getBoundingClientRect();
+		isHeroVisible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+	};
 
 	const updateHeroParallax = () => {
-		const rect = hero.getBoundingClientRect();
-
-		const isHeroVisible = rect.bottom > 0 && rect.top < window.innerHeight;
-
-		if (!isHeroVisible) {
+		if (document.hidden || !isHeroVisible) {
 			rafId = 0;
 			return;
 		}
@@ -202,19 +212,33 @@ const initHeroMouseParallax = () => {
 		rafId = window.requestAnimationFrame(updateHeroParallax);
 	};
 
+	const requestGeometryUpdate = () => {
+		if (document.hidden || geometryFrameId) {
+			return;
+		}
+
+		geometryFrameId = window.requestAnimationFrame(() => {
+			geometryFrameId = 0;
+			updateHeroGeometry();
+			requestUpdate();
+		});
+	};
+
 	window.addEventListener(
 		"pointermove",
 		(event) => {
-			const rect = hero.getBoundingClientRect();
+			if (document.hidden || !isHeroVisible || heroRect.width <= 0) {
+				return;
+			}
 
 			const pointerX = clampValue(
-				(event.clientX - rect.left) / rect.width - 0.5,
+				(event.clientX - heroRect.left) / heroRect.width - 0.5,
 				-0.5,
 				0.5,
 			);
 
 			const pointerY = clampValue(
-				(event.clientY - rect.top) / rect.height - 0.5,
+				(event.clientY - heroRect.top) / heroRect.height - 0.5,
 				-0.5,
 				0.5,
 			);
@@ -226,6 +250,10 @@ const initHeroMouseParallax = () => {
 		},
 		{ passive: true },
 	);
+	window.addEventListener("scroll", requestGeometryUpdate, { passive: true });
+	window.addEventListener("resize", requestGeometryUpdate);
+	window.addEventListener("load", requestGeometryUpdate);
+	document.addEventListener("visibilitychange", requestGeometryUpdate);
 };
 
 const initPortfolioDepthEffect = () => {
@@ -247,6 +275,7 @@ const initPortfolioDepthEffect = () => {
 		let rotateY = 0;
 		let glareX = 50;
 		let glareY = 50;
+		let cardRect = null;
 
 		const updateCard = () => {
 			card.style.setProperty(
@@ -272,15 +301,27 @@ const initPortfolioDepthEffect = () => {
 		};
 
 		card.addEventListener("pointerenter", () => {
+			cardRect = card.getBoundingClientRect();
 			card.classList.add("is-depth-active");
 			card.style.setProperty("--portfolio-lift", "-8px");
 			card.style.setProperty("--portfolio-glare-opacity", "1");
 		});
 
 		card.addEventListener("pointermove", (event) => {
-			const rect = card.getBoundingClientRect();
-			const x = clampValue((event.clientX - rect.left) / rect.width, 0, 1);
-			const y = clampValue((event.clientY - rect.top) / rect.height, 0, 1);
+			if (document.hidden || cardRect === null || cardRect.width <= 0) {
+				return;
+			}
+
+			const x = clampValue(
+				(event.clientX - cardRect.left) / cardRect.width,
+				0,
+				1,
+			);
+			const y = clampValue(
+				(event.clientY - cardRect.top) / cardRect.height,
+				0,
+				1,
+			);
 
 			rotateX = (0.5 - y) * 6;
 			rotateY = (x - 0.5) * 7;
@@ -291,6 +332,7 @@ const initPortfolioDepthEffect = () => {
 		});
 
 		card.addEventListener("pointerleave", () => {
+			cardRect = null;
 			card.classList.remove("is-depth-active");
 			card.style.setProperty("--portfolio-rotate-x", "0deg");
 			card.style.setProperty("--portfolio-rotate-y", "0deg");
