@@ -7,6 +7,12 @@
 	min-height: 100vh;
 }
 
+@supports (height: 100dvh) {
+	.site-main {
+		min-height: 100dvh;
+	}
+}
+
 .section {
 	padding-block: clamp(72px, 9vw, 144px);
 }
@@ -25,11 +31,25 @@
 
 .page-background {
 	position: fixed;
-	inset: 0;
+	inset-block-start: 0;
+	inset-inline: 0;
 	z-index: 0;
+	block-size: 100vh;
 	overflow: hidden;
 	background: var(--color-black);
 	pointer-events: none;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+}
+
+@supports (height: 100lvh) {
+	.page-background {
+		block-size: 100lvh;
+	}
+
+	.page-background__lines {
+		block-size: 150lvh;
+	}
 }
 
 .page-background__lines {

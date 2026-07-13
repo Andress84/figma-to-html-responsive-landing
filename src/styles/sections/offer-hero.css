@@ -367,7 +367,7 @@
 
 @media (width < 900px) {
 	.offer-hero {
-		min-height: 100svh;
+		min-height: 100dvh;
 	}
 
 	.offer-hero__content {
