@@ -73,10 +73,9 @@
 		rgb(239 51 38 / 10%) 46%,
 		rgb(239 51 38 / 0%) 72%
 	);
-	filter: blur(72px);
 	opacity: 0.62;
 	pointer-events: none;
-	transform: scale(0.96);
+	transform: translate3d(0, 0, 0) scale(0.96);
 	animation: about-title-glow 6.8s ease-in-out infinite;
 	will-change: opacity, transform;
 }
@@ -374,19 +373,15 @@
 .about-company__title-letter {
 	display: inline-block;
 	opacity: 0;
-	filter: blur(10px);
 	transform: translate3d(0, 0.75em, 0);
 	transition:
 		opacity 520ms ease,
-		filter 680ms ease,
 		transform 760ms cubic-bezier(0.76, 0, 0.24, 1);
 	transition-delay: var(--about-letter-delay, 0ms);
-	will-change: opacity, filter, transform;
 }
 
 .about-company.is-about-visible .about-company__title-letter {
 	opacity: 1;
-	filter: blur(0);
 	transform: translate3d(0, 0, 0);
 }
 
@@ -395,13 +390,10 @@
 .about-company__media,
 .about-company__wordmark {
 	opacity: 0;
-	filter: blur(12px);
 	transform: translate3d(0, 34px, 0);
 	transition:
 		opacity 760ms ease,
-		filter 860ms ease,
 		transform 920ms cubic-bezier(0.76, 0, 0.24, 1);
-	will-change: opacity, filter, transform;
 }
 
 .about-company.is-about-visible .about-company__subtitle,
@@ -409,7 +401,6 @@
 .about-company.is-about-visible .about-company__media,
 .about-company.is-about-visible .about-company__wordmark {
 	opacity: 1;
-	filter: blur(0);
 	transform: translate3d(0, 0, 0);
 }
 
