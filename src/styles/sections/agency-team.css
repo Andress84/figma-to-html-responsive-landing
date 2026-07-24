@@ -17,19 +17,12 @@
 }
 
 .agency-team__heading {
-	display: grid;
 	grid-template-columns: var(--team-content-offset) minmax(0, 1fr) auto;
-	align-items: start;
-	gap: clamp(20px, 2vw, 42px);
+	row-gap: clamp(20px, 2vw, 42px);
 }
 
 .agency-team__kicker {
 	max-inline-size: 82px;
-	margin: 0;
-	color: var(--color-red);
-	font-size: clamp(13px, 0.78vw, 15px);
-	font-weight: 600;
-	line-height: 1.25;
 	letter-spacing: -0.01em;
 }
 

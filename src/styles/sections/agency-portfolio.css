@@ -35,18 +35,11 @@
 }
 
 .agency-portfolio__heading {
-	display: grid;
 	grid-template-columns: var(--section-heading-rail) minmax(0, 1fr);
-	align-items: start;
 }
 
 .agency-portfolio__kicker {
 	max-inline-size: 82px;
-	margin: 0;
-	color: var(--color-red);
-	font-size: clamp(13px, 0.78vw, 15px);
-	font-weight: 600;
-	line-height: 1.25;
 	letter-spacing: -0.01em;
 }
 
