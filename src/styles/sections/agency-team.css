@@ -85,7 +85,6 @@
 		minmax(0, 1fr);
 	gap: clamp(70px, 6.6vw, 136px);
 	margin-block-start: clamp(82px, 6.8vw, 132px);
-	margin-inline-start: var(--team-content-offset);
 }
 
 .agency-team__intro {

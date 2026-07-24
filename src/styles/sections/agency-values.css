@@ -74,8 +74,8 @@
 	position: relative;
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	inline-size: calc(100% - var(--values-content-offset));
-	margin: clamp(74px, 5.6vw, 108px) 0 0 var(--values-content-offset);
+	margin-block: clamp(74px, 5.6vw, 108px) 0;
+	margin-inline-end: 0;
 	padding: 0;
 	list-style: none;
 	background:

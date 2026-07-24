@@ -115,7 +115,6 @@
 	position: relative;
 	z-index: 2;
 	max-inline-size: 860px;
-	margin-inline-start: var(--about-content-offset);
 }
 
 .about-company__subtitle {

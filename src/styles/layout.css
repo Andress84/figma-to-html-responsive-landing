@@ -18,15 +18,31 @@
 }
 
 .section-container {
-	inline-size: min(100% - clamp(48px, 7.5vw, 180px), 2240px);
+	inline-size: min(
+		100% -
+		var(--section-container-gutter),
+		var(--section-container-max-width)
+	);
 	margin-inline: auto;
 }
 
 @media (width < 1300px) {
 	.section-container {
-		inline-size: min(100% - clamp(32px, 5vw, 72px), 2240px);
+		inline-size: min(
+			100% -
+			var(--section-container-gutter-compact),
+			var(--section-container-max-width)
+		);
 		margin-inline: auto;
 	}
+}
+
+.content-rail {
+	margin-inline-start: var(--section-heading-rail);
+}
+
+.content-rail--sized {
+	inline-size: calc(100% - var(--section-heading-rail));
 }
 
 .page-background {

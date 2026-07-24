@@ -29,6 +29,9 @@
 	--font-family-body: var(--font-main);
 	--container-width: 1180px;
 	--container-padding: clamp(20px, 4vw, 72px);
+	--section-container-max-width: 2240px;
+	--section-container-gutter: clamp(48px, 7.5vw, 180px);
+	--section-container-gutter-compact: clamp(32px, 5vw, 72px);
 	--section-heading-rail: clamp(82px, 7.2vw, 162px);
 	--header-offset-top: clamp(32px, 4.5vw, 62px);
 	--header-offset-right: clamp(28px, 5.5vw, 90px);
