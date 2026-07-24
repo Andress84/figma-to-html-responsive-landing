@@ -1,3 +1,56 @@
+.button {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.button::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	transform-origin: left center;
+	transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.button__content {
+	position: relative;
+	z-index: 1;
+}
+
+.form-control {
+	inline-size: 100%;
+	block-size: clamp(56px, 3.8vw, 78px);
+	padding-inline: clamp(22px, 1.6vw, 34px);
+	border: 1px solid rgb(255 255 255 / 72%);
+	border-radius: 0;
+	color: var(--color-white);
+	background: rgb(0 0 0 / 12%);
+	font: inherit;
+	font-size: clamp(14px, 0.86vw, 16px);
+	line-height: 1;
+	outline: none;
+	transition:
+		border-color 260ms ease,
+		background-color 260ms ease,
+		box-shadow 260ms ease;
+}
+
+.form-control::placeholder {
+	color: rgb(255 255 255 / 38%);
+}
+
+.form-control:focus {
+	border-color: var(--color-red);
+	background: rgb(0 0 0 / 28%);
+	box-shadow: 0 0 0 1px rgb(235 52 36 / 32%);
+}
+
+.form-control[readonly] {
+	cursor: default;
+}
+
 .site-header {
 	position: fixed;
 	inset-block-start: 0;
