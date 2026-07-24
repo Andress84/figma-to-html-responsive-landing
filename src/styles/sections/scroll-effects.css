@@ -147,7 +147,7 @@
 		transition: none;
 	}
 
-	.agency-services__marquee-track {
+	.marquee__track {
 		animation: none;
 	}
 
@@ -194,7 +194,6 @@
 		transition: none;
 	}
 
-	.agency-contact__marquee-track,
 	.agency-contact__stat::before {
 		animation: none;
 	}

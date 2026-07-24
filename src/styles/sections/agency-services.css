@@ -323,18 +323,15 @@
 }
 
 .agency-services__marquee {
-	position: relative;
-	z-index: 1;
-	overflow: hidden;
+	--marquee-duration: 28s;
+	--marquee-translate-x: -50%;
+
 	margin-block-start: clamp(174px, 9.7vw, 270px);
 	color: rgb(255 255 255 / 12%);
 }
 
 .agency-services__marquee-track {
-	display: flex;
-	align-items: center;
 	inline-size: max-content;
-	animation: agency-services-marquee 28s linear infinite;
 	will-change: transform;
 }
 
@@ -356,16 +353,6 @@
 	margin-inline: clamp(38px, 3.2vw, 72px);
 	background: currentcolor;
 	opacity: 0.58;
-}
-
-@keyframes agency-services-marquee {
-	from {
-		transform: translate3d(0, 0, 0);
-	}
-
-	to {
-		transform: translate3d(-50%, 0, 0);
-	}
 }
 
 @media (width < 1100px) {

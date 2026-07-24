@@ -536,6 +536,28 @@ body.is-menu-open .site-menu__item:nth-child(7) {
 	transform: translateY(0);
 }
 
+.marquee {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+}
+
+.marquee__track {
+	display: flex;
+	align-items: center;
+	animation: marquee-scroll var(--marquee-duration) linear infinite;
+}
+
+@keyframes marquee-scroll {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(var(--marquee-translate-x), 0, 0);
+	}
+}
+
 .back-to-top {
 	position: fixed;
 	inset-inline-end: clamp(18px, 2vw, 34px);
