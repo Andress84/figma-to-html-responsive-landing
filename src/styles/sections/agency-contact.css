@@ -1,9 +1,11 @@
 /* Agency contact section */
 .agency-contact {
+	--section-padding-start: clamp(92px, 8vw, 160px);
+	--section-padding-end: clamp(96px, 8vw, 156px);
+
 	position: relative;
 	isolation: isolate;
 	overflow: clip;
-	padding-block: clamp(92px, 8vw, 160px) clamp(96px, 8vw, 156px);
 	color: var(--color-white);
 	background: transparent;
 }
@@ -540,7 +542,8 @@
 	}
 
 	.agency-contact {
-		padding-block: clamp(92px, 8vw, 160px) clamp(55px, 5vw, 130px);
+		--section-padding-start: clamp(92px, 8vw, 160px);
+		--section-padding-end: clamp(55px, 5vw, 130px);
 	}
 }
 

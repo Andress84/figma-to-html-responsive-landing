@@ -1,11 +1,12 @@
 .about-company {
 	--about-content-offset: clamp(82px, 7.2vw, 162px);
+	--section-padding-start: clamp(88px, 8.9vw, 168px);
+	--section-padding-end: clamp(70px, 8vw, 130px);
 
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
 	min-block-size: auto;
-	padding-block: clamp(88px, 8.9vw, 168px) clamp(70px, 8vw, 130px);
 	color: var(--color-white);
 	background: transparent;
 }
@@ -264,7 +265,8 @@
 
 @media (width < 1100px) {
 	.about-company {
-		padding-block: 86px 108px;
+		--section-padding-start: 86px;
+		--section-padding-end: 108px;
 	}
 
 	.about-company__heading {
@@ -324,7 +326,8 @@
 
 @media (width < 700px) {
 	.about-company {
-		padding-block: 72px 82px;
+		--section-padding-start: 72px;
+		--section-padding-end: 82px;
 	}
 
 	.about-company__inner {

@@ -1,11 +1,12 @@
 /* Agency services section */
 .agency-services {
 	--services-content-offset: var(--section-heading-rail);
+	--section-padding-start: clamp(46px, 4.8vw, 88px);
+	--section-padding-end: clamp(72px, 6.8vw, 132px);
 
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	padding-block: clamp(46px, 4.8vw, 88px) clamp(72px, 6.8vw, 132px);
 	color: var(--color-white);
 	background: transparent;
 }
@@ -397,7 +398,8 @@
 
 @media (width < 860px) {
 	.agency-services {
-		padding-block: clamp(46px, 4.8vw, 88px) clamp(20px, 2.8vw, 90px);
+		--section-padding-start: clamp(46px, 4.8vw, 88px);
+		--section-padding-end: clamp(20px, 2.8vw, 90px);
 	}
 
 	.agency-services__intro {
@@ -430,7 +432,8 @@
 
 @media (width < 700px) {
 	.agency-services {
-		padding-block: clamp(20px, 2.8vw, 50px) clamp(20px, 2.8vw, 90px);
+		--section-padding-start: clamp(20px, 2.8vw, 50px);
+		--section-padding-end: clamp(20px, 2.8vw, 90px);
 	}
 
 	.agency-services__slider {

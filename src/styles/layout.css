@@ -14,7 +14,7 @@
 }
 
 .section {
-	padding-block: clamp(72px, 9vw, 144px);
+	padding-block: var(--section-padding-start, 0) var(--section-padding-end, 0);
 }
 
 .section-container {

@@ -1,12 +1,13 @@
 /* Agency values section */
 .agency-values {
 	--values-content-offset: var(--section-heading-rail);
+	--section-padding-start: clamp(60px, 6.8vw, 110px);
+	--section-padding-end: clamp(100px, 8.2vw, 154px);
 
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
 	min-block-size: auto;
-	padding-block: clamp(60px, 6.8vw, 110px) clamp(100px, 8.2vw, 154px);
 	color: var(--color-white);
 	background: transparent;
 }
@@ -305,7 +306,8 @@
 
 @media (width < 1100px) {
 	.agency-values {
-		padding-block: 86px 108px;
+		--section-padding-start: 86px;
+		--section-padding-end: 108px;
 	}
 
 	.agency-values__heading {
@@ -330,7 +332,8 @@
 
 @media (width < 1000px) {
 	.agency-values {
-		padding-block: 56px 108px;
+		--section-padding-start: 56px;
+		--section-padding-end: 108px;
 	}
 
 	.agency-values__grid {
@@ -374,7 +377,8 @@
 
 @media (width < 560px) {
 	.agency-values {
-		padding-block: 30px 84px;
+		--section-padding-start: 30px;
+		--section-padding-end: 84px;
 	}
 
 	.agency-values__inner {

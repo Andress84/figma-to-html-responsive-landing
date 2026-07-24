@@ -2,11 +2,12 @@
 .agency-team {
 	--team-content-offset: var(--section-heading-rail);
 	--team-slider-gap: clamp(28px, 2vw, 40px);
+	--section-padding-start: clamp(86px, 7.6vw, 148px);
+	--section-padding-end: clamp(122px, 8.6vw, 180px);
 
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
-	padding-block: clamp(86px, 7.6vw, 148px) clamp(122px, 8.6vw, 180px);
 	color: var(--color-white);
 	background: transparent;
 }
@@ -204,7 +205,8 @@
 
 @media (width < 2000px) {
 	.agency-team {
-		padding-block: clamp(56px, 5.2vw, 110px) clamp(100px, 6.6vw, 140px);
+		--section-padding-start: clamp(56px, 5.2vw, 110px);
+		--section-padding-end: clamp(100px, 6.6vw, 140px);
 	}
 
 	.agency-team__name {
@@ -291,7 +293,8 @@
 
 @media (width < 640px) {
 	.agency-team {
-		padding-block: 25px 62px;
+		--section-padding-start: 25px;
+		--section-padding-end: 62px;
 	}
 
 	.agency-team__heading {
