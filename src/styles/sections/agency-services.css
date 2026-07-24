@@ -1,9 +1,6 @@
 /* Agency services section */
 .agency-services {
-	--services-content-offset: var(
-		--about-content-offset,
-		clamp(82px, 7.2vw, 162px)
-	);
+	--services-content-offset: var(--section-heading-rail);
 
 	position: relative;
 	isolation: isolate;

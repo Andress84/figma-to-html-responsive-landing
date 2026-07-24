@@ -1,9 +1,6 @@
 /* Agency values section */
 .agency-values {
-	--values-content-offset: var(
-		--about-content-offset,
-		clamp(82px, 7.2vw, 162px)
-	);
+	--values-content-offset: var(--section-heading-rail);
 
 	position: relative;
 	isolation: isolate;

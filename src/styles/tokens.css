@@ -12,14 +12,28 @@
 	--color-border-light: rgb(255 255 255 / 74%);
 	--color-border-soft: rgb(255 255 255 / 18%);
 	--color-overlay: rgb(0 0 0 / 54%);
+	--color-surface-page: var(--color-page);
+	--color-surface-contrast: var(--color-white);
+	--color-content-primary: var(--color-text);
+	--color-content-muted: var(--color-text-muted);
+	--color-content-soft: var(--color-text-soft);
+	--color-accent: var(--color-red);
+	--color-accent-strong: var(--color-red-dark);
+	--color-accent-glow: var(--color-red-glow);
+	--color-border-strong: var(--color-border-light);
+	--color-border-subtle: var(--color-border-soft);
+	--color-scrim: var(--color-overlay);
 	--font-main:
 		prompt, ui-sans-serif, system-ui, -apple-system, blinkmacsystemfont,
 		"Segoe UI", sans-serif;
+	--font-family-body: var(--font-main);
 	--container-width: 1180px;
 	--container-padding: clamp(20px, 4vw, 72px);
+	--section-heading-rail: clamp(82px, 7.2vw, 162px);
 	--header-offset-top: clamp(32px, 4.5vw, 62px);
 	--header-offset-right: clamp(28px, 5.5vw, 90px);
 	--logo-size: clamp(156px, 16.8vw, 318px);
 	--hero-content-width: 730px;
 	--transition-base: 220ms ease;
+	--motion-interaction-default: var(--transition-base);
 }

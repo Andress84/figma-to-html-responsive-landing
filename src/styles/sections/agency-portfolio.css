@@ -36,9 +36,7 @@
 
 .agency-portfolio__heading {
 	display: grid;
-	grid-template-columns:
-		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
-		minmax(0, 1fr);
+	grid-template-columns: var(--section-heading-rail) minmax(0, 1fr);
 	align-items: start;
 }
 
@@ -62,7 +60,7 @@
 	gap: 0;
 	min-inline-size: 0;
 	margin-block-start: clamp(44px, 3.6vw, 74px);
-	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	margin-inline-start: var(--section-heading-rail);
 	padding: 0;
 	border: 0;
 }
@@ -100,12 +98,9 @@
 
 .agency-portfolio__divider,
 .agency-portfolio__bottom-line {
-	inline-size: calc(
-		100% -
-		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
-	);
+	inline-size: calc(100% - var(--section-heading-rail));
 	block-size: 1px;
-	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	margin-inline-start: var(--section-heading-rail);
 	background: rgb(255 255 255 / 64%);
 }
 
@@ -117,12 +112,9 @@
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: clamp(56px, 5.2vw, 104px) clamp(58px, 5.6vw, 118px);
-	inline-size: calc(
-		100% -
-		var(--about-content-offset, clamp(82px, 7.2vw, 162px))
-	);
+	inline-size: calc(100% - var(--section-heading-rail));
 	margin-block-start: clamp(42px, 3.6vw, 70px);
-	margin-inline-start: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	margin-inline-start: var(--section-heading-rail);
 }
 
 .agency-portfolio__item {

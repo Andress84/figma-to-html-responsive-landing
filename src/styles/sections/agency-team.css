@@ -1,6 +1,6 @@
 /* Our team company section */
 .agency-team {
-	--team-content-offset: var(--about-content-offset, clamp(82px, 7.2vw, 162px));
+	--team-content-offset: var(--section-heading-rail);
 	--team-slider-gap: clamp(28px, 2vw, 40px);
 
 	position: relative;
