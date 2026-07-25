@@ -3,8 +3,10 @@ import "lenis/dist/lenis.css";
 import { prefersReducedMotion } from "../utils/motion.js";
 
 const DESKTOP_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
+const IS_FIREFOX = navigator.userAgent.includes("Firefox/");
 
 const shouldEnableSmoothScroll = () =>
+	!IS_FIREFOX &&
 	window.matchMedia(DESKTOP_POINTER_QUERY).matches &&
 	!prefersReducedMotion.matches;
 

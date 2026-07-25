@@ -166,6 +166,7 @@
 }
 
 .offer-hero__title {
+	inline-size: max-content;
 	max-inline-size: 650px;
 	margin: 0;
 	color: var(--color-white);
@@ -174,6 +175,7 @@
 	line-height: 0.94;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
+	white-space: nowrap;
 }
 
 .offer-hero__text {

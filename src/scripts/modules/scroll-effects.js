@@ -36,6 +36,9 @@ const PARALLAX_ITEMS = [
 		max: 34,
 	},
 ];
+const PARALLAX_VIEWPORT_MARGIN = Math.max(
+	...PARALLAX_ITEMS.map(({ max }) => max),
+);
 
 const REVEAL_SELECTORS = [
 	".agency-team__intro",
@@ -126,6 +129,53 @@ const initParallaxEffects = () => {
 	}
 
 	let rafId = 0;
+	let fallbackRanges = [];
+	let fallbackElements = [];
+	const visibleElements = new Set();
+	const lastValues = new WeakMap();
+	const supportsIntersectionObserver = "IntersectionObserver" in window;
+
+	const getDocumentOffsetTop = (element) => {
+		let offsetTop = 0;
+		let offsetElement = element;
+
+		while (offsetElement instanceof HTMLElement) {
+			offsetTop += offsetElement.offsetTop;
+			offsetElement = offsetElement.offsetParent;
+		}
+
+		return offsetTop;
+	};
+
+	const readFallbackRanges = () =>
+		parallaxElements.map((parallaxItem) => {
+			const { element } = parallaxItem;
+			const top = getDocumentOffsetTop(element);
+
+			return {
+				parallaxItem,
+				top,
+				bottom: top + element.offsetHeight,
+			};
+		});
+
+	const updateFallbackElements = () => {
+		const viewportHeight = window.innerHeight || 1;
+		const viewportTop = window.scrollY - PARALLAX_VIEWPORT_MARGIN;
+		const viewportBottom =
+			window.scrollY + viewportHeight + PARALLAX_VIEWPORT_MARGIN;
+
+		fallbackElements = fallbackRanges
+			.filter(
+				({ top, bottom }) => bottom >= viewportTop && top <= viewportBottom,
+			)
+			.map(({ parallaxItem }) => parallaxItem);
+	};
+
+	const refreshFallbackElements = () => {
+		fallbackRanges = readFallbackRanges();
+		updateFallbackElements();
+	};
 
 	const updateParallax = () => {
 		if (document.hidden) {
@@ -133,21 +183,38 @@ const initParallaxEffects = () => {
 			return;
 		}
 
+		const elementsToUpdate = supportsIntersectionObserver
+			? parallaxElements.filter(({ element }) => visibleElements.has(element))
+			: fallbackElements;
 		const viewportHeight = window.innerHeight || 1;
+
+		const measurements = elementsToUpdate.map((parallaxItem) => ({
+			parallaxItem,
+			rect: parallaxItem.element.getBoundingClientRect(),
+		}));
+
 		const viewportCenter = viewportHeight / 2;
+		const updates = measurements.map(
+			({ parallaxItem: { element, strength, max }, rect }) => {
+				const elementCenter = rect.top + rect.height / 2;
+				const progress = clampValue(
+					(viewportCenter - elementCenter) / viewportHeight,
+					-1,
+					1,
+				);
+				const y = clampValue(progress * strength, -max, max).toFixed(2);
 
-		parallaxElements.forEach(({ element, strength, max }) => {
-			const rect = element.getBoundingClientRect();
-			const elementCenter = rect.top + rect.height / 2;
-			const progress = clampValue(
-				(viewportCenter - elementCenter) / viewportHeight,
-				-1,
-				1,
-			);
+				return { element, y };
+			},
+		);
 
-			const y = clampValue(progress * strength, -max, max);
+		updates.forEach(({ element, y }) => {
+			if (lastValues.get(element) === y) {
+				return;
+			}
 
-			element.style.setProperty("--parallax-y", `${y.toFixed(2)}px`);
+			element.style.setProperty("--parallax-y", `${y}px`);
+			lastValues.set(element, y);
 		});
 
 		rafId = 0;
@@ -161,12 +228,56 @@ const initParallaxEffects = () => {
 		rafId = window.requestAnimationFrame(updateParallax);
 	};
 
-	window.addEventListener("scroll", requestUpdate, { passive: true });
-	window.addEventListener("resize", requestUpdate);
-	window.addEventListener("load", requestUpdate);
+	const requestScrollUpdate = () => {
+		if (!supportsIntersectionObserver) {
+			updateFallbackElements();
+		}
+
+		requestUpdate();
+	};
+
+	const requestGeometryUpdate = () => {
+		if (!supportsIntersectionObserver) {
+			refreshFallbackElements();
+		}
+
+		requestUpdate();
+	};
+
+	if (supportsIntersectionObserver) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach(({ target, isIntersecting }) => {
+					if (isIntersecting) {
+						visibleElements.add(target);
+						return;
+					}
+
+					visibleElements.delete(target);
+				});
+
+				requestUpdate();
+			},
+			{
+				root: null,
+				rootMargin: `${PARALLAX_VIEWPORT_MARGIN}px 0px`,
+				threshold: 0,
+			},
+		);
+
+		parallaxElements.forEach(({ element }) => {
+			observer.observe(element);
+		});
+	} else {
+		refreshFallbackElements();
+	}
+
+	window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+	window.addEventListener("resize", requestGeometryUpdate);
+	window.addEventListener("load", requestGeometryUpdate);
 	document.addEventListener("visibilitychange", requestUpdate);
 
-	updateParallax();
+	requestUpdate();
 };
 
 const initHeroMouseParallax = () => {
