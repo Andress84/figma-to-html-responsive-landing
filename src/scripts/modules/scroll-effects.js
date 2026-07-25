@@ -384,8 +384,6 @@ const initPortfolioDepthEffect = () => {
 		let rafId = 0;
 		let rotateX = 0;
 		let rotateY = 0;
-		let glareX = 50;
-		let glareY = 50;
 		let cardRect = null;
 
 		const updateCard = () => {
@@ -397,8 +395,6 @@ const initPortfolioDepthEffect = () => {
 				"--portfolio-rotate-y",
 				`${rotateY.toFixed(2)}deg`,
 			);
-			card.style.setProperty("--portfolio-glare-x", `${glareX.toFixed(2)}%`);
-			card.style.setProperty("--portfolio-glare-y", `${glareY.toFixed(2)}%`);
 
 			rafId = 0;
 		};
@@ -418,39 +414,46 @@ const initPortfolioDepthEffect = () => {
 			card.style.setProperty("--portfolio-glare-opacity", "1");
 		});
 
-		card.addEventListener("pointermove", (event) => {
-			if (document.hidden || cardRect === null || cardRect.width <= 0) {
-				return;
-			}
+		card.addEventListener(
+			"pointermove",
+			(event) => {
+				if (document.hidden || cardRect === null || cardRect.width <= 0) {
+					return;
+				}
 
-			const x = clampValue(
-				(event.clientX - cardRect.left) / cardRect.width,
-				0,
-				1,
-			);
-			const y = clampValue(
-				(event.clientY - cardRect.top) / cardRect.height,
-				0,
-				1,
-			);
+				const x = clampValue(
+					(event.clientX - cardRect.left) / cardRect.width,
+					0,
+					1,
+				);
+				const y = clampValue(
+					(event.clientY - cardRect.top) / cardRect.height,
+					0,
+					1,
+				);
 
-			rotateX = (0.5 - y) * 6;
-			rotateY = (x - 0.5) * 7;
-			glareX = x * 100;
-			glareY = y * 100;
+				rotateX = (0.5 - y) * 6;
+				rotateY = (x - 0.5) * 7;
 
-			requestUpdate();
-		});
+				requestUpdate();
+			},
+			{ passive: true },
+		);
 
 		card.addEventListener("pointerleave", () => {
+			if (rafId) {
+				window.cancelAnimationFrame(rafId);
+				rafId = 0;
+			}
+
+			rotateX = 0;
+			rotateY = 0;
 			cardRect = null;
 			card.classList.remove("is-depth-active");
-			card.style.setProperty("--portfolio-rotate-x", "0deg");
-			card.style.setProperty("--portfolio-rotate-y", "0deg");
-			card.style.setProperty("--portfolio-lift", "0");
-			card.style.setProperty("--portfolio-glare-opacity", "0");
-			card.style.setProperty("--portfolio-glare-x", "50%");
-			card.style.setProperty("--portfolio-glare-y", "50%");
+			card.style.removeProperty("--portfolio-rotate-x");
+			card.style.removeProperty("--portfolio-rotate-y");
+			card.style.removeProperty("--portfolio-lift");
+			card.style.removeProperty("--portfolio-glare-opacity");
 		});
 	});
 };

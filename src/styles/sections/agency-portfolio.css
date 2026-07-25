@@ -126,6 +126,8 @@
 }
 
 .agency-portfolio__card {
+	--portfolio-media-aspect-ratio: 1.28;
+
 	position: relative;
 	display: block;
 	color: inherit;
@@ -134,16 +136,14 @@
 		rotateY(var(--portfolio-rotate-y, 0deg))
 		translate3d(0, var(--portfolio-lift, 0), 0);
 	transform-style: preserve-3d;
-	transition:
-		transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-		filter 320ms ease;
+	transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .agency-portfolio__media {
 	position: relative;
 	display: block;
 	overflow: hidden;
-	aspect-ratio: 1.28;
+	aspect-ratio: var(--portfolio-media-aspect-ratio);
 	background: rgb(255 255 255 / 6%);
 	opacity: 0;
 	clip-path: inset(0 0 14% 0);
@@ -215,9 +215,7 @@
 	object-fit: cover;
 	filter: saturate(0.9) contrast(1.02);
 	transform: scale(1.001);
-	transition:
-		filter 520ms ease,
-		transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+	transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .agency-portfolio__meta {
@@ -274,7 +272,6 @@
 }
 
 .agency-portfolio__card:hover .agency-portfolio__image {
-	filter: saturate(1.04) contrast(1.06);
 	transform: scale(1.045);
 }
 
@@ -368,8 +365,8 @@
 		row-gap: 8px;
 	}
 
-	.agency-portfolio__media {
-		aspect-ratio: 1.22;
+	.agency-portfolio__card {
+		--portfolio-media-aspect-ratio: 1.22;
 	}
 
 	.agency-portfolio__meta {

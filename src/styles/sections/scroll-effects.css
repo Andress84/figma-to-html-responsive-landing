@@ -35,10 +35,26 @@
 }
 
 /* Portfolio depth hover */
+.agency-portfolio__card::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline: 0;
+	z-index: -1;
+	aspect-ratio: var(--portfolio-media-aspect-ratio);
+	box-shadow: 0 28px 48px rgb(0 0 0 / 32%);
+	opacity: 0;
+	transition: opacity 320ms ease;
+	pointer-events: none;
+}
+
 .agency-portfolio__card.is-depth-active {
 	z-index: 3;
-	filter: drop-shadow(0 28px 48px rgb(0 0 0 / 32%));
 	will-change: transform;
+}
+
+.agency-portfolio__card.is-depth-active::before {
+	opacity: 1;
 }
 
 .agency-portfolio__media::before {
@@ -47,13 +63,12 @@
 	inset: 0;
 	z-index: 2;
 	background: radial-gradient(
-		circle at var(--portfolio-glare-x, 50%) var(--portfolio-glare-y, 50%),
+		circle at 50% 50%,
 		rgb(255 255 255 / 18%) 0%,
 		rgb(255 255 255 / 8%) 18%,
 		rgb(255 255 255 / 0%) 44%
 	);
 	opacity: var(--portfolio-glare-opacity, 0);
-	mix-blend-mode: screen;
 	transition: opacity 260ms ease;
 	pointer-events: none;
 }
@@ -178,11 +193,11 @@
 
 	.agency-portfolio__card,
 	.agency-portfolio__card.is-depth-active {
-		filter: none;
 		transform: none;
 		transition: none;
 	}
 
+	.agency-portfolio__card::before,
 	.agency-portfolio__media::before {
 		opacity: 0;
 		transition: none;
