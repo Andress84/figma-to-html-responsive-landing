@@ -321,23 +321,47 @@
 	}
 }
 
-@media (width >= 900px) and (width < 1500px) and (height < 900px) {
+/* Desktop / laptop with a short viewport */
+@media (width >= 900px) and (height < 900px) {
 	.offer-hero__content {
-		padding-block-start: clamp(290px, 28svh, 300px);
+		padding-block: clamp(220px, 27svh, 280px) 48px;
+	}
+
+	.offer-hero__text {
+		margin-block-start: clamp(20px, 3svh, 28px);
+	}
+
+	.offer-hero__cta {
+		margin-block-start: clamp(28px, 4.5svh, 40px);
 	}
 
 	.offer-hero__social {
-		inset-block-start: 47%;
+		inset-block-start: 46%;
 	}
 }
 
-@media (width >= 900px) and (width < 1500px) and (height < 780px) {
+/* Especially short laptop/browser viewport */
+@media (width >= 900px) and (height < 760px) {
 	.offer-hero__content {
-		padding-block-start: clamp(265px, 25svh, 280px);
+		padding-block: clamp(180px, 24svh, 205px) 28px;
+	}
+
+	.offer-hero__eyebrow {
+		margin-block-end: 12px;
+	}
+
+	.offer-hero__text {
+		margin-block-start: 18px;
+		line-height: 1.45;
+	}
+
+	.offer-hero__cta {
+		margin-block-start: 24px;
+		min-block-size: 58px;
 	}
 
 	.offer-hero__social {
-		inset-block-start: 45%;
+		inset-block-start: 43%;
 	}
 }
 
